@@ -1,0 +1,4691 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-person="ir">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="theme-color" content="#000000" />
+    <meta
+      http-equiv="Cache-Control"
+      content="no-cache, no-store, must-revalidate"
+    />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>Name Reveal</title>
+
+    <!-- Favicon & PWA Icons -->
+    <link rel="icon" type="image/svg+xml" href="./assets/icons/icon.svg" />
+    <link rel="apple-touch-icon" href="./assets/icons/icon.svg" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@700;800&family=Outfit:wght@500;600;700&family=Share+Tech+Mono&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        -webkit-tap-highlight-color: transparent !important;
+        outline: none;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      :root {
+        --spring-apple: cubic-bezier(0.16, 1, 0.3, 1);
+        --spring-snap: cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      /* Dark Theme (Default Luxury Obsidian & Deep Cosmos — Iraa Umaiyazh) */
+      :root {
+        --bg-page: radial-gradient(
+          ellipse at 50% 30%,
+          #140813 0%,
+          #08030b 55%,
+          #000000 100%
+        );
+        --text-main: #ffffff;
+        --text-muted: #94a3b8;
+        --dock-bg: rgba(18, 20, 29, 0.88);
+        --dock-border: rgba(255, 255, 255, 0.12);
+        --card-bg: #121624;
+        --card-border: rgba(255, 255, 255, 0.22);
+        --card-shadow: 0 24px 70px rgba(0, 0, 0, 0.95);
+      }
+
+      :root[data-time-of-day="morning"] {
+        --bg-page: radial-gradient(
+          ellipse at 50% 25%,
+          #240d1e 0%,
+          #120513 50%,
+          #000000 100%
+        );
+      }
+      :root[data-time-of-day="afternoon"] {
+        --bg-page: radial-gradient(
+          ellipse at 50% 25%,
+          #1f0b24 0%,
+          #0e0517 50%,
+          #000000 100%
+        );
+      }
+      :root[data-time-of-day="twilight"] {
+        --bg-page: radial-gradient(
+          ellipse at 50% 25%,
+          #2a0e22 0%,
+          #150616 50%,
+          #000000 100%
+        );
+      }
+      :root[data-time-of-day="night"] {
+        --bg-page: radial-gradient(
+          ellipse at 50% 30%,
+          #100611 0%,
+          #050207 55%,
+          #000000 100%
+        );
+      }
+
+      html,
+      body {
+        width: 100vw;
+        height: 100vh;
+        min-height: -webkit-fill-available;
+        background: var(--bg-page);
+        background-attachment: fixed;
+        color: var(--text-main);
+        overflow: hidden;
+        user-select: none;
+        -webkit-user-select: none;
+        font-family:
+          -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+          "Outfit", sans-serif;
+        touch-action: pan-y pinch-zoom;
+        transition:
+          background 0.7s ease,
+          color 0.4s ease;
+      }
+
+      /* ==========================================================================
+       AMBIENT BACKDROP GLOW (Feathered radial stops — avoids expensive 65px blur)
+       ========================================================================== */
+      .ambient-backdrop {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: clamp(420px, 105vw, 960px);
+        height: clamp(420px, 105vw, 960px);
+        border-radius: 50% !important;
+        background: radial-gradient(
+          circle at center,
+          rgba(244, 114, 182, 0.14) 0%,
+          rgba(219, 39, 119, 0.065) 36%,
+          rgba(190, 24, 93, 0.018) 58%,
+          transparent 74%
+        );
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0.92;
+        transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      :root[data-time-of-day="morning"] .ambient-backdrop {
+        opacity: 1;
+      }
+      :root[data-time-of-day="afternoon"] .ambient-backdrop {
+        opacity: 0.96;
+      }
+      :root[data-time-of-day="twilight"] .ambient-backdrop {
+        background: radial-gradient(
+          circle at center,
+          rgba(251, 146, 196, 0.16) 0%,
+          rgba(219, 39, 119, 0.075) 36%,
+          rgba(168, 85, 247, 0.022) 58%,
+          transparent 74%
+        );
+        opacity: 1;
+      }
+      :root[data-time-of-day="night"] .ambient-backdrop {
+        opacity: 0.82;
+      }
+
+      /* Ambient Starlight & Grand Universe Particle Canvas (Background Cosmos) */
+      .particle-canvas {
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100vh;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      /* Foreground Shooting Meteor Canvas (Only shooting stars fly across in front) */
+      .shooting-star-canvas {
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100vh;
+        pointer-events: none;
+        z-index: 10;
+      }
+
+      /* Main Centered Viewport */
+      .viewport {
+        width: 100vw;
+        height: 100vh;
+        overflow: hidden;
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: clamp(20px, 4vh, 40px) clamp(16px, 4vw, 32px);
+        transition:
+          transform 0.48s cubic-bezier(0.22, 1.15, 0.36, 1),
+          filter 0.4s ease,
+          border-radius 0.4s ease;
+        will-change: transform, filter;
+      }
+
+      body.modal-sheet-open .viewport {
+        transform: scale(0.93) translateY(-10px);
+        filter: brightness(0.65) saturate(0.85);
+        border-radius: 24px;
+        pointer-events: none;
+      }
+
+      .interactive-person {
+        cursor: pointer;
+        border-radius: 16px;
+        transition:
+          transform 0.2s var(--spring-apple),
+          opacity 0.2s ease;
+        position: relative;
+      }
+
+      .interactive-person:active {
+        transform: scale(0.97);
+      }
+
+      /* ==========================================================================
+       MECHANICAL SPLIT-FLAP BOARD (Unified Large Rectangle Morph)
+       ========================================================================== */
+      .s1-card {
+        position: relative;
+        background: transparent;
+        border: none;
+        border-radius: 0;
+        padding: clamp(10px, 2vh, 20px) 0;
+        box-shadow: none;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        max-width: min(94vw, 680px);
+      }
+
+      /* Volumetric God Rays Aura */
+      .god-rays-wrap {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: clamp(380px, 92vw, 760px);
+        height: clamp(380px, 92vw, 760px);
+        pointer-events: none;
+        z-index: -1;
+        opacity: 0;
+        transition: opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .s1-person-block.merged ~ .god-rays-wrap,
+      .s1-card.has-rays .god-rays-wrap {
+        opacity: 1;
+      }
+
+      .god-rays-inner {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background: conic-gradient(
+          from 0deg,
+          transparent 0deg,
+          var(--ray-color) 20deg,
+          transparent 45deg,
+          var(--ray-color) 70deg,
+          transparent 95deg,
+          var(--ray-color) 120deg,
+          transparent 145deg,
+          var(--ray-color) 170deg,
+          transparent 195deg,
+          var(--ray-color) 220deg,
+          transparent 245deg,
+          var(--ray-color) 270deg,
+          transparent 295deg,
+          var(--ray-color) 320deg,
+          transparent 345deg,
+          transparent 360deg
+        );
+        filter: blur(28px);
+        -webkit-filter: blur(28px);
+        mask-image: radial-gradient(
+          circle,
+          rgba(0, 0, 0, 1) 18%,
+          rgba(0, 0, 0, 0) 68%
+        );
+        -webkit-mask-image: radial-gradient(
+          circle,
+          rgba(0, 0, 0, 1) 18%,
+          rgba(0, 0, 0, 0) 68%
+        );
+        animation: spinGodRays 45s linear infinite;
+        animation-play-state: paused;
+        will-change: transform;
+      }
+
+      .s1-person-block.merged ~ .god-rays-wrap .god-rays-inner,
+      .s1-card.has-rays .god-rays-wrap .god-rays-inner {
+        animation-play-state: running;
+      }
+
+      :root[data-person="ir"] {
+        --ray-color: rgba(244, 114, 182, 0.22);
+      }
+
+      @keyframes spinGodRays {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* ==========================================================================
+       CELESTIAL SUN / MOON GLOWING CORE & CORONA
+       ========================================================================== */
+      .celestial-orb-container {
+        position: absolute;
+        top: 44%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: clamp(240px, 60vw, 480px);
+        height: clamp(240px, 60vw, 480px);
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0.85;
+        transition: opacity 0.8s ease;
+      }
+
+      .celestial-solar-corona {
+        position: absolute;
+        inset: -14%;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(253, 224, 71, 0.22) 0%,
+          rgba(244, 114, 182, 0.11) 36%,
+          rgba(219, 39, 119, 0.03) 58%,
+          transparent 74%
+        );
+        animation: coronaPulse 8s ease-in-out infinite alternate;
+        will-change: transform, opacity;
+        transition:
+          transform 0.45s ease,
+          opacity 0.45s ease;
+      }
+
+      @keyframes coronaPulse {
+        0% {
+          transform: scale(0.92);
+          opacity: 0.7;
+        }
+        100% {
+          transform: scale(1.08);
+          opacity: 1;
+        }
+      }
+
+      .celestial-prism-flare {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) rotate(25deg);
+        width: clamp(280px, 75vw, 600px);
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          transparent 0%,
+          rgba(255, 255, 255, 0.55) 50%,
+          transparent 100%
+        );
+        opacity: 0.4;
+        pointer-events: none;
+      }
+
+      /* ==========================================================================
+       STRATOSPHERIC ATMOSPHERE CLOUDS / COSMIC NEBULA WISPS
+       ========================================================================== */
+      .sky-clouds-layer {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+        opacity: 0.7;
+      }
+
+      .sky-cloud {
+        position: absolute;
+        border-radius: 50%;
+        pointer-events: none;
+        will-change: transform;
+      }
+
+      .sky-cloud.cloud-1 {
+        top: 8%;
+        left: -12%;
+        width: clamp(320px, 52vw, 640px);
+        height: clamp(180px, 28vh, 320px);
+        background: radial-gradient(
+          ellipse,
+          rgba(56, 189, 248, 0.1) 0%,
+          rgba(30, 58, 138, 0.045) 45%,
+          transparent 72%
+        );
+        animation: driftCloud1 65s linear infinite;
+      }
+
+      .sky-cloud.cloud-2 {
+        bottom: 18%;
+        right: -16%;
+        width: clamp(360px, 56vw, 700px);
+        height: clamp(200px, 30vh, 340px);
+        background: radial-gradient(
+          ellipse,
+          rgba(244, 114, 182, 0.1) 0%,
+          rgba(131, 24, 67, 0.045) 45%,
+          transparent 72%
+        );
+        animation: driftCloud2 80s linear infinite;
+      }
+
+      body.modal-sheet-open .sky-cloud,
+      body.modal-sheet-open .celestial-solar-corona,
+      body.modal-sheet-open .god-rays-inner {
+        animation-play-state: paused !important;
+      }
+
+      @keyframes driftCloud1 {
+        0% {
+          transform: translateX(0) translateY(0);
+        }
+        50% {
+          transform: translateX(35vw) translateY(15px);
+        }
+        100% {
+          transform: translateX(0) translateY(0);
+        }
+      }
+      @keyframes driftCloud2 {
+        0% {
+          transform: translateX(0) translateY(0);
+        }
+        50% {
+          transform: translateX(-35vw) translateY(-18px);
+        }
+        100% {
+          transform: translateX(0) translateY(0);
+        }
+      }
+
+      /* ==========================================================================
+       SPLIT-FLAP PERSON CONTAINER & CARDS (Strict z-index layering above canvas)
+       ========================================================================== */
+      .s1-person-block {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: clamp(8px, 1.6vh, 16px);
+        width: auto;
+        max-width: 100%;
+        border-radius: clamp(14px, 2.8vw, 22px);
+        padding: clamp(6px, 1.2vh, 10px) clamp(8px, 1.8vw, 16px);
+        background: transparent;
+        border: 1px solid transparent;
+        box-shadow: none;
+        position: relative;
+        z-index: 5;
+        overflow: hidden;
+        transition:
+          background 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+          border-color 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+          box-shadow 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+          padding 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .s1-person-block.merged {
+        background: #ffffff;
+        border: 2px solid rgba(255, 255, 255, 0.95);
+        padding: clamp(14px, 2.6vh, 24px) clamp(18px, 4vw, 32px);
+        box-shadow:
+          inset 0 1px 0 #ffffff,
+          0 20px 60px rgba(0, 0, 0, 0.75),
+          0 0 35px var(--glow-color);
+      }
+
+      :root[data-person="ir"] .s1-person-block.merged {
+        background: #ffffff;
+        border-color: rgba(244, 114, 182, 0.85);
+        box-shadow:
+          inset 0 1px 0 #ffffff,
+          0 0 38px rgba(244, 114, 182, 0.45),
+          0 20px 60px rgba(0, 0, 0, 0.85);
+      }
+
+      .s1-person-block.merged::after {
+        content: "";
+        position: absolute;
+        inset: -20% auto -20% 0;
+        width: 42%;
+        background: linear-gradient(
+          90deg,
+          transparent 0%,
+          rgba(244, 114, 182, 0.14) 38%,
+          rgba(255, 255, 255, 0.65) 50%,
+          rgba(253, 224, 71, 0.16) 62%,
+          transparent 100%
+        );
+        transform: translateX(-160%) skewX(-22deg);
+        pointer-events: none;
+        z-index: 6;
+        animation: cardRoseSheen 8s cubic-bezier(0.22, 1, 0.36, 1) 0.4s infinite;
+        will-change: transform;
+      }
+
+      body.modal-sheet-open .s1-person-block.merged::after {
+        animation-play-state: paused !important;
+      }
+
+      @keyframes cardRoseSheen {
+        0% {
+          transform: translateX(-160%) skewX(-22deg);
+          opacity: 0;
+        }
+        4% {
+          opacity: 1;
+        }
+        18% {
+          transform: translateX(340%) skewX(-22deg);
+          opacity: 1;
+        }
+        20%,
+        100% {
+          transform: translateX(340%) skewX(-22deg);
+          opacity: 0;
+        }
+      }
+
+      .s1-word-row {
+        display: flex;
+        gap: clamp(3px, 0.8vw, 7px);
+        justify-content: center;
+        flex-wrap: nowrap;
+        max-width: 100%;
+        transition: gap 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .s1-person-block.merged .s1-word-row {
+        gap: clamp(1px, 0.3vw, 4px);
+      }
+
+      .s1-flap-tile {
+        width: clamp(28px, 6vw, 52px);
+        height: clamp(42px, 9vw, 78px);
+        background: #ffffff;
+        border: 1.5px solid rgba(255, 255, 255, 0.5);
+        border-radius: clamp(5px, 1vw, 8px);
+        font-family: "Share Tech Mono", monospace;
+        font-size: clamp(1.45rem, 4.8vw, 3rem);
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow:
+          inset 0 1px 0 #ffffff,
+          0 8px 24px rgba(0, 0, 0, 0.5);
+        position: relative;
+        overflow: hidden;
+        flex-shrink: 0;
+        transition:
+          transform 0.14s cubic-bezier(0.16, 1, 0.3, 1),
+          background 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+          border-color 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+          box-shadow 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+          color 0.4s ease;
+      }
+
+      .s1-person-block.merged .s1-flap-tile {
+        background: transparent;
+        border-color: transparent;
+        box-shadow: none;
+      }
+
+      /* Style 1 Persona Colors on White Background: Row 1 in Rose Pink, Row 2 in Jet Black */
+      :root[data-person="ir"] #s1Row1 .s1-flap-tile {
+        color: #db2777;
+      }
+      :root[data-person="ir"] .s1-flap-tile.is-anchor {
+        border-color: rgba(244, 114, 182, 0.8);
+        box-shadow:
+          inset 0 1px 0 #ffffff,
+          0 0 16px rgba(244, 114, 182, 0.4);
+      }
+
+      /* Style 1 Second Name Row in Jet Black on White Background */
+      #s1Row2 .s1-flap-tile {
+        color: #0f172a;
+      }
+
+      .s1-flap-tile.flipping {
+        transform: rotateX(24deg) scale(0.96);
+      }
+
+      /* Bilingual Tamil Script Subtitle on White Card */
+      .s1-tamil-badge {
+        margin-top: clamp(8px, 1.4vh, 14px);
+        font-family: "Noto Sans Tamil", sans-serif;
+        font-size: clamp(1.15rem, 3.4vw, 1.85rem);
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        opacity: 0;
+        transform: translateY(8px);
+        transition:
+          opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+          transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        display: flex;
+        gap: clamp(6px, 1.5vw, 12px);
+        align-items: center;
+        justify-content: center;
+        white-space: nowrap;
+      }
+
+      .s1-person-block.merged .s1-tamil-badge {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .s1-tamil-first {
+        font-weight: 800;
+      }
+      :root[data-person="ir"] .s1-tamil-first {
+        color: #db2777;
+      }
+
+      .s1-tamil-second {
+        color: #0f172a;
+        font-weight: 700;
+      }
+
+      /* High-Impact Mobile Hero Zoom (Emphasizes Small & Large Rectangles) */
+      @media (max-width: 600px) {
+        .viewport {
+          padding: clamp(24px, 4vh, 40px) 12px clamp(28px, 5vh, 48px);
+        }
+        .s1-card {
+          max-width: 100vw;
+          width: 100%;
+          transform: scale(1.06);
+          transform-origin: center center;
+        }
+        .s1-person-block {
+          gap: 14px;
+          padding: 8px 6px;
+        }
+        .s1-person-block.merged {
+          padding: 22px 16px;
+          border-width: 2.5px;
+          border-radius: 18px;
+          background: #ffffff;
+          box-shadow:
+            inset 0 1px 0 #ffffff,
+            0 0 35px var(--glow-color),
+            0 20px 60px rgba(0, 0, 0, 0.85);
+        }
+        .s1-word-row {
+          gap: clamp(3px, 1vw, 5px);
+        }
+        .s1-person-block.merged .s1-word-row {
+          gap: clamp(1.5px, 0.5vw, 3px);
+        }
+        .s1-flap-tile {
+          background: #ffffff;
+          width: clamp(33px, 8.8vw, 42px);
+          height: clamp(52px, 14vw, 68px);
+          font-size: clamp(1.85rem, 7.6vw, 2.55rem);
+          border-radius: 7px;
+          border-width: 1.8px;
+        }
+        .s1-tamil-badge {
+          font-size: clamp(1.35rem, 5.2vw, 1.85rem);
+          margin-top: 12px;
+        }
+      }
+
+      /* ==========================================================================
+       KNOW MORE / NAME MEANING PILL (Prominent, High-Visibility Glow)
+       ========================================================================== */
+      .know-more-wrap {
+        margin-top: clamp(24px, 4.5vh, 40px);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        opacity: 0;
+        transform: translateY(16px) scale(0.92);
+        pointer-events: none;
+        transition:
+          opacity 0.45s var(--spring-apple),
+          transform 0.45s var(--spring-apple);
+        z-index: 15;
+      }
+
+      .know-more-wrap.visible {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        pointer-events: auto;
+      }
+
+      .know-more-btn {
+        position: relative;
+        overflow: hidden;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 13px 28px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.14);
+        border: 1.5px solid rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(18px) saturate(1.8);
+        -webkit-backdrop-filter: blur(18px) saturate(1.8);
+        color: #ffffff;
+        font-size: clamp(0.92rem, 2.6vw, 1.05rem);
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        text-decoration: none;
+        box-shadow:
+          0 10px 32px rgba(0, 0, 0, 0.5),
+          0 0 20px rgba(255, 255, 255, 0.12);
+        cursor: pointer;
+        user-select: none;
+        -webkit-user-select: none;
+        transition:
+          transform 0.22s var(--spring-apple),
+          background 0.3s ease,
+          border-color 0.3s ease,
+          box-shadow 0.3s ease,
+          color 0.3s ease;
+      }
+
+      .know-more-wrap.visible .know-more-btn::after {
+        content: "";
+        position: absolute;
+        inset: -25% auto -25% 0;
+        width: 48%;
+        background: linear-gradient(
+          90deg,
+          transparent 0%,
+          rgba(255, 255, 255, 0.42) 50%,
+          transparent 100%
+        );
+        transform: translateX(-160%) skewX(-22deg);
+        pointer-events: none;
+        animation: btnSheenSweep 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.25s 1
+          both;
+      }
+
+      @keyframes btnSheenSweep {
+        0% {
+          transform: translateX(-160%) skewX(-22deg);
+          opacity: 0;
+        }
+        18% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateX(320%) skewX(-22deg);
+          opacity: 0;
+        }
+      }
+
+      :root[data-person="ir"] .know-more-btn {
+        background: linear-gradient(
+          135deg,
+          rgba(244, 114, 182, 0.28),
+          rgba(219, 39, 119, 0.38)
+        );
+        border: 1.5px solid rgba(244, 114, 182, 0.85);
+        color: #ffffff;
+        box-shadow:
+          0 12px 36px rgba(244, 114, 182, 0.38),
+          0 0 22px rgba(244, 114, 182, 0.32),
+          inset 0 1px 0 rgba(255, 255, 255, 0.4);
+        text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+      }
+
+      .know-more-btn:hover {
+        transform: translateY(-2px) scale(1.04);
+      }
+
+      .know-more-btn:active {
+        transform: scale(0.96);
+      }
+
+      /* ==========================================================================
+       NAME MEANING APPLE FROSTED MODAL / SHEET (iOS Spring Physics)
+       ========================================================================== */
+      .meaning-modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.72);
+        backdrop-filter: blur(10px) saturate(1.3);
+        -webkit-backdrop-filter: blur(10px) saturate(1.3);
+        z-index: 1000;
+        display: flex;
+        align-items: flex-end; /* Bottom sheet on mobile */
+        justify-content: center;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.42s cubic-bezier(0.32, 0.72, 0, 1);
+        will-change: opacity;
+      }
+
+      @media (min-width: 768px) {
+        .meaning-modal-backdrop {
+          align-items: center; /* Centered modal on tablet & desktop */
+          padding: 24px;
+        }
+      }
+
+      .meaning-modal-backdrop.open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .meaning-modal-sheet {
+        width: 100%;
+        max-width: 620px;
+        max-height: 84vh;
+        background: var(--dock-bg);
+        border: 1px solid var(--dock-border);
+        border-radius: 32px 32px 0 0;
+        box-shadow:
+          0 -14px 48px rgba(0, 0, 0, 0.65),
+          0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+        backdrop-filter: blur(22px) saturate(1.7);
+        -webkit-backdrop-filter: blur(22px) saturate(1.7);
+        display: flex;
+        flex-direction: column;
+        transform: translateY(105%) scale(0.96);
+        opacity: 0.6;
+        transition:
+          transform 0.5s cubic-bezier(0.22, 1.15, 0.36, 1),
+          opacity 0.35s ease;
+        overflow: hidden;
+        will-change: transform, opacity;
+      }
+
+      @media (min-width: 768px) {
+        .meaning-modal-sheet {
+          border-radius: 30px;
+          max-height: 80vh;
+          box-shadow:
+            0 30px 80px rgba(0, 0, 0, 0.7),
+            0 0 0 1px rgba(255, 255, 255, 0.12) inset;
+          transform: translateY(40px) scale(0.92);
+        }
+      }
+
+      .meaning-modal-backdrop.open .meaning-modal-sheet {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+
+      .modal-handle-bar {
+        width: 44px;
+        height: 5px;
+        border-radius: 3px;
+        background: rgba(255, 255, 255, 0.28);
+        margin: 10px auto 4px auto;
+        flex-shrink: 0;
+        cursor: grab;
+        touch-action: pan-y;
+        transition:
+          background 0.2s ease,
+          width 0.2s ease;
+      }
+
+      .modal-handle-bar:active {
+        cursor: grabbing;
+        background: rgba(255, 255, 255, 0.45);
+        width: 48px;
+      }
+
+      .meaning-modal-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 22px 10px 22px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        flex-shrink: 0;
+      }
+
+      .meaning-header-badge {
+        font-size: 0.76rem;
+        font-weight: 700;
+        padding: 4px 12px;
+        border-radius: 999px;
+        letter-spacing: 0.03em;
+      }
+
+      :root[data-person="ir"] .meaning-header-badge {
+        background: rgba(244, 114, 182, 0.15);
+        color: #f472b6;
+        border: 1px solid rgba(244, 114, 182, 0.3);
+      }
+
+      .meaning-close-btn {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        border: none;
+        background: rgba(255, 255, 255, 0.1);
+        color: var(--text-main);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 0.85rem;
+        transition:
+          background 0.2s,
+          transform 0.15s;
+      }
+
+      .meaning-close-btn:active {
+        transform: scale(0.9);
+      }
+
+      .meaning-modal-body {
+        padding: 20px 22px 36px 22px;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      /* Modal Cards & Styling */
+      .mm-hero-card {
+        text-align: center;
+        padding: 16px 14px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .mm-title-ta {
+        font-size: clamp(1.35rem, 4.5vw, 1.8rem);
+        font-weight: 800;
+        line-height: 1.3;
+        margin-bottom: 4px;
+      }
+
+      :root[data-person="ir"] .mm-title-ta {
+        color: #f472b6;
+      }
+
+      .mm-title-en {
+        font-size: 0.94rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        margin-bottom: 8px;
+      }
+
+      .mm-tagline {
+        display: inline-block;
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--text-main);
+        padding: 4px 14px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .mm-section-card {
+        padding: 16px 18px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .mm-sec-title {
+        font-size: 1.05rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      :root[data-person="ir"] .mm-sec-title {
+        color: #f472b6;
+      }
+
+      .mm-detail-row {
+        font-size: 0.88rem;
+        line-height: 1.6;
+        color: var(--text-main);
+      }
+
+      .mm-detail-label {
+        font-weight: 700;
+        color: var(--text-muted);
+        margin-right: 6px;
+      }
+
+      .mm-quote-box {
+        padding: 16px 18px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.05);
+        border-left: 4px solid #f472b6;
+        font-size: 0.94rem;
+        line-height: 1.65;
+        font-weight: 600;
+      }
+
+      :root[data-person="ir"] .mm-quote-box {
+        border-left-color: #f472b6;
+        background: rgba(244, 114, 182, 0.04);
+      }
+
+      .mm-en-meaning {
+        font-size: 0.85rem;
+        line-height: 1.55;
+        color: var(--text-muted);
+        margin-top: 8px;
+        font-weight: 500;
+      }
+
+      /* Summary Table */
+      .mm-table-wrap {
+        border-radius: 14px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        margin-top: 4px;
+      }
+
+      .mm-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.86rem;
+        text-align: left;
+      }
+
+      .mm-table th,
+      .mm-table td {
+        padding: 10px 14px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      }
+
+      .mm-table th {
+        background: rgba(255, 255, 255, 0.06);
+        font-weight: 700;
+        color: var(--text-muted);
+      }
+
+      .mm-table tr:last-child td {
+        border-bottom: none;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Dynamic Ambient Glow Backdrop, Sky Atmosphere Clouds & Particle Canvas -->
+    <div class="ambient-backdrop ambient-style-1" id="ambientBackdrop"></div>
+
+    <!-- Stratospheric Atmosphere Sky Clouds / Cosmic Nebula Mist -->
+    <div class="sky-clouds-layer" id="skyCloudsLayer" aria-hidden="true">
+      <div class="sky-cloud cloud-1"></div>
+      <div class="sky-cloud cloud-2"></div>
+    </div>
+
+    <canvas class="particle-canvas" id="particleCanvas"></canvas>
+    <canvas class="shooting-star-canvas" id="shootingStarCanvas"></canvas>
+
+    <!-- Centered Split-Flap Viewport -->
+    <main class="viewport" id="viewportArea">
+      <!-- Celestial Sun / Moon Glowing Core & Corona -->
+      <div class="celestial-orb-container" id="celestialOrbContainer">
+        <div class="celestial-solar-corona"></div>
+        <div class="celestial-prism-flare"></div>
+      </div>
+
+      <div
+        class="s1-card interactive-person"
+        id="s1Card"
+        title="Tap to reveal name"
+      >
+        <div class="god-rays-wrap" id="godRaysWrap">
+          <div class="god-rays-inner"></div>
+        </div>
+        <div class="s1-person-block" id="s1PersonBlock">
+          <div class="s1-word-row" id="s1Row1"></div>
+          <div class="s1-word-row" id="s1Row2"></div>
+          <div class="s1-tamil-badge" id="s1TamilBadge"></div>
+        </div>
+      </div>
+      <div class="know-more-wrap" id="knowMoreWrap">
+        <button
+          type="button"
+          class="know-more-btn"
+          id="knowMoreBtn"
+          title="View name meaning and details"
+        >
+          <span>Know Meaning</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- Apple Frosted Glass Name Meaning Modal Sheet -->
+    <div
+      class="meaning-modal-backdrop"
+      id="meaningModalBackdrop"
+      aria-hidden="true"
+    >
+      <div
+        class="meaning-modal-sheet"
+        id="meaningModalSheet"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="meaningTitleTa"
+      >
+        <div class="modal-handle-bar"></div>
+        <div class="meaning-modal-header">
+          <div class="meaning-header-badge" id="meaningHeaderBadge">
+            பெயர் அர்த்தம்
+          </div>
+          <button
+            type="button"
+            class="meaning-close-btn"
+            id="meaningCloseBtn"
+            title="Close modal"
+            aria-label="Close modal"
+          >
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 16 16"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"
+              />
+            </svg>
+          </button>
+        </div>
+        <div class="meaning-modal-body" id="meaningModalBody">
+          <!-- Dynamic rich formatted content injected via JS -->
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const ambientBackdrop = document.getElementById("ambientBackdrop");
+      const particleCanvas = document.getElementById("particleCanvas");
+      const pCtx = particleCanvas ? particleCanvas.getContext("2d") : null;
+      const shootingStarCanvas = document.getElementById("shootingStarCanvas");
+      const sCtx = shootingStarCanvas
+        ? shootingStarCanvas.getContext("2d")
+        : null;
+      const s1Card = document.getElementById("s1Card");
+      const s1PersonBlock = document.getElementById("s1PersonBlock");
+      const s1Row1 = document.getElementById("s1Row1");
+      const s1Row2 = document.getElementById("s1Row2");
+      const s1TamilBadge = document.getElementById("s1TamilBadge");
+      const knowMoreWrap = document.getElementById("knowMoreWrap");
+      const knowMoreBtn = document.getElementById("knowMoreBtn");
+      const celestialCorona = document.querySelector(".celestial-solar-corona");
+
+      // Grand Universe & Rich Celestial / Satellite Engine State
+      let particles = [];
+      let constellationStars = [];
+      let galaxyStars = [];
+      let deepStars = [];
+      let majorStars = [];
+      let nebulaNodes = [];
+      let shootingStars = [];
+      let shockwaves = [];
+      let yazhWaves = [];
+      let warpStars = [];
+      let spaceSatellites = [];
+      let wanderingAsteroids = [];
+      let cosmicComets = [];
+      let pulsarBeacons = [];
+      let binaryStarSystems = [];
+      let deepSpaceNebulaRings = [];
+      let blackHoles = [];
+      let globularClusters = [];
+      let galaxyAngle = 0;
+      let particleAnimationId = null;
+      let particleEndTime = 0;
+      let lastMeteorCheck = Date.now();
+      let collisionSparks = [];
+      let deepFieldGalaxies = [];
+      let bgGalaxyCanvas = null;
+      let nebulaSprite = null;
+      let lastFrameTime = 0;
+      let cachedObstacles = [];
+
+      // Lock permanent Dark Cosmos theme & unified Time-of-Day theme
+      document.documentElement.setAttribute("data-theme", "dark");
+
+      function applyTimeOfDay() {
+        const hour = new Date().getHours();
+        let timeOfDay = "night";
+        if (hour >= 5 && hour < 12) timeOfDay = "morning";
+        else if (hour >= 12 && hour < 17) timeOfDay = "afternoon";
+        else if (hour >= 17 && hour < 21) timeOfDay = "twilight";
+        document.documentElement.setAttribute("data-time-of-day", timeOfDay);
+      }
+      applyTimeOfDay();
+
+      // =========================================================================
+      // 2. MASTER PERSONA STATE (IR — Iraa Umaiyazh) — Persisted in LocalStorage
+      // =========================================================================
+      function getInitialPerson() {
+        return "ir"; // Locked to IR (Iraa Umaiyazh - Pink)
+      }
+
+      let activePerson = getInitialPerson();
+
+      // Reveal state for IR
+      const revealState = {
+        ir: false,
+      };
+
+      // Auto-reveal after 1.5 seconds of inactivity
+      let autoRevealTimer = null;
+
+      function clearAutoRevealTimer() {
+        if (autoRevealTimer) {
+          clearTimeout(autoRevealTimer);
+          autoRevealTimer = null;
+        }
+      }
+
+      function scheduleAutoReveal() {
+        clearAutoRevealTimer();
+        if (!revealState[activePerson]) {
+          autoRevealTimer = setTimeout(() => {
+            if (!revealState[activePerson]) {
+              revealState[activePerson] = true;
+              renderSplitFlap(activePerson, true, true);
+            }
+          }, 1500);
+        }
+      }
+
+      function setActivePerson() {
+        activePerson = "ir";
+        document.documentElement.setAttribute("data-person", "ir");
+        try {
+          localStorage.setItem("name_transformation_person", "ir");
+        } catch (e) {}
+
+        // Reset reveal state
+        revealState.ir = false;
+        if (typeof clearParticles === "function") clearParticles();
+        if (typeof triggerHyperspaceWarp === "function")
+          triggerHyperspaceWarp();
+
+        renderSplitFlap(activePerson, false, false);
+        scheduleAutoReveal();
+      }
+
+      // Immediately apply master persona attribute to <html> on load
+      document.documentElement.setAttribute("data-person", activePerson);
+
+      // =========================================================================
+      // 3. NAME MEANING MODAL CONTROLLER & RICH FORMATTED CONTENT
+      // =========================================================================
+      const meaningModalBackdrop = document.getElementById(
+        "meaningModalBackdrop",
+      );
+      const meaningModalSheet = document.getElementById("meaningModalSheet");
+      const meaningHeaderBadge = document.getElementById("meaningHeaderBadge");
+      const meaningModalBody = document.getElementById("meaningModalBody");
+      const meaningCloseBtn = document.getElementById("meaningCloseBtn");
+
+      const MEANING_DATA = {
+        ir: {
+          badge: "பெயர் அர்த்தம்",
+          titleTa: "ஐரா உமையாழ்",
+          titleEn: "Iraa Umaiyazh",
+          tagline: "தமிழ் அர்த்தம் மற்றும் விளக்கம்",
+          sections: [
+            {
+              icon: "bi-stars",
+              title: "ஐரா (Iraa)",
+              details: [
+                {
+                  label: "மூலம்:",
+                  value:
+                    "நவீனப் பெயர் — சமஸ்கிருதம் மற்றும் இந்தியப் பெயர் மரபுகளுடன் தொடர்புடையதாகப் பயன்படுத்தப்படுகிறது.",
+                },
+                {
+                  label: "அர்த்தம்:",
+                  value:
+                    "ஐரா என்ற பெயர் பொதுவாக பூமி, சரஸ்வதி தேவி, கண்ணியமானவள் போன்ற பொருள்களுடன் தொடர்புபடுத்தப்படுகிறது. பெயரின் எழுத்து வடிவத்தைப் பொறுத்து பொருள் மாறுபடலாம்.",
+                },
+                {
+                  label: "பெயரின் உணர்வு:",
+                  value: "அழகு, அறிவு, மென்மை, இயற்கை மற்றும் தெய்வீகத் தன்மை.",
+                },
+              ],
+            },
+            {
+              icon: "bi-music-note-beamed",
+              title: "உமையாழ் (Umaiyazh)",
+              details: [
+                {
+                  label: "மூலம்:",
+                  value:
+                    "தமிழ் — உமை + யாழ் என்ற பெயர்ச்சேர்க்கையாகப் பொருள் கொள்ளலாம்.",
+                },
+                {
+                  label: "சொற்பிரிப்பு:",
+                  value:
+                    "<strong>உமை (Uma):</strong> பார்வதி தேவி, சக்தி, அன்னை &bull; <strong>யாழ் (Yazh):</strong> தமிழரின் பழமையான இசைக்கருவி; இனிமை, இசை, மென்மை மற்றும் தமிழ்ப் பண்பாட்டின் அடையாளம்.",
+                },
+                {
+                  label: "அர்த்தம்:",
+                  value:
+                    "உமையைப் போன்ற தெய்வீக அருளும், யாழைப் போன்ற இனிமையும் கொண்டவள்.",
+                },
+                {
+                  label: "பெயரின் உணர்வு:",
+                  value:
+                    "தெய்வீகம், இனிமை, கலை, அன்பு, மென்மை மற்றும் தமிழ் மரபு.",
+                },
+              ],
+            },
+          ],
+          quote:
+            "“அழகும் அறிவும் நிறைந்த, உமையின் அருளையும் யாழின் இனிமையையும் தன்னகத்தே கொண்ட பெண்.”",
+          englishMeaning:
+            "A graceful and intelligent girl blessed with divine elegance and the sweetness of music.",
+          summaryTable: [
+            {
+              name: "ஐரா (Iraa)",
+              meaning:
+                "பூமி / சரஸ்வதி தேவியுடன் தொடர்புடைய பெயர் / கண்ணியமானவள்",
+            },
+            {
+              name: "உமையாழ் (Umaiyazh)",
+              meaning: "உமையின் தெய்வீகத் தன்மையும் யாழின் இனிமையும் கொண்டவள்",
+            },
+            {
+              name: "ஐரா உமையாழ்",
+              meaning: "தெய்வீக அருளும் இனிமையும் நிறைந்தவள்",
+            },
+          ],
+          specialty:
+            "ஐரா உமையாழ் என்ற பெயர் நவீன அழகையும், தமிழ் மரபின் இனிமையையும், பெண்ணின் மென்மை மற்றும் தெய்வீகத் தன்மையையும் ஒருங்கிணைக்கிறது. ❤️",
+        },
+      };
+
+      const ICON_SVGS = {
+        "bi-stars":
+          '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M7.657 6.247c.11-.33.576-.33.686 0l.645 1.937a2.89 2.89 0 0 0 1.829 1.828l1.936.645c.33.11.33.576 0 .686l-1.937.645a2.89 2.89 0 0 0-1.828 1.829l-.645 1.936a.361.361 0 0 1-.686 0l-.645-1.937a2.89 2.89 0 0 0-1.828-1.828l-1.937-.645a.361.361 0 0 1 0-.686l1.937-.645a2.89 2.89 0 0 0 1.828-1.828zM3.794 1.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387A1.73 1.73 0 0 0 4.593 5.69l-.387 1.162a.217.217 0 0 1-.412 0L3.407 5.69A1.73 1.73 0 0 0 2.31 4.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387A1.73 1.73 0 0 0 3.407 2.31zM10.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.16 1.16 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.16 1.16 0 0 0-.732-.732L9.1 2.137a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732z"/></svg>',
+        "bi-music-note-beamed":
+          '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M6 13c0 1.105-1.12 2-2.5 2S1 14.105 1 13s1.12-2 2.5-2 2.5.896 2.5 2m9-2c0 1.105-1.12 2-2.5 2s-2.5-.895-2.5-2 1.12-2 2.5-2 2.5.895 2.5 2"/><path fill-rule="evenodd" d="M14 11V2h1v9zM6 3v10H5V3z"/><path d="M5 2.905a1 1 0 0 1 .9-.995l8-.8a1 1 0 0 1 1.1.995V3L5 4z"/></svg>',
+        "bi-card-checklist":
+          '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M14.5 3a.5.5 0 0 1 .5.5v9a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5zm-13-1A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h13a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 14.5 2z"/><path d="M7 5.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m-1.496-.854a.5.5 0 0 1 0 .708l-1.5 1.5a.5.5 0 0 1-.708 0l-.5-.5a.5.5 0 1 1 .708-.708l.146.147 1.146-1.147a.5.5 0 0 1 .708 0M7 9.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m-1.496-.854a.5.5 0 0 1 0 .708l-1.5 1.5a.5.5 0 0 1-.708 0l-.5-.5a.5.5 0 0 1 .708-.708l.146.147 1.146-1.147a.5.5 0 0 1 .708 0"/></svg>',
+      };
+
+      function openMeaningModal() {
+        clearAutoRevealTimer();
+        const data = MEANING_DATA.ir;
+        if (meaningHeaderBadge) meaningHeaderBadge.textContent = data.badge;
+
+        let sectionsHtml = "";
+        data.sections.forEach((sec) => {
+          let detailsHtml = "";
+          sec.details.forEach((d) => {
+            detailsHtml += `<div class="mm-detail-row"><span class="mm-detail-label">${d.label}</span> ${d.value}</div>`;
+          });
+          sectionsHtml += `
+          <div class="mm-section-card">
+            <div class="mm-sec-title">
+              ${ICON_SVGS[sec.icon] || ""}
+              <span>${sec.title}</span>
+            </div>
+            ${detailsHtml}
+          </div>
+        `;
+        });
+
+        let tableRowsHtml = "";
+        data.summaryTable.forEach((row) => {
+          tableRowsHtml += `<tr><td>${row.name}</td><td>${row.meaning}</td></tr>`;
+        });
+
+        meaningModalBody.innerHTML = `
+        <div class="mm-hero-card">
+          <h2 class="mm-title-ta" id="meaningTitleTa">${data.titleTa}</h2>
+          <div class="mm-title-en">${data.titleEn}</div>
+          <div class="mm-tagline">${data.tagline}</div>
+        </div>
+
+        ${sectionsHtml}
+
+        <div class="mm-quote-box">
+          <div>${data.quote}</div>
+          <div class="mm-en-meaning"><strong>English meaning:</strong> ${data.englishMeaning}</div>
+        </div>
+
+        <div class="mm-section-card">
+          <div class="mm-sec-title">
+            ${ICON_SVGS["bi-card-checklist"]}
+            <span>பெயர் சுருக்கம்</span>
+          </div>
+          <div class="mm-table-wrap">
+            <table class="mm-table">
+              <thead>
+                <tr>
+                  <th>பெயர்</th>
+                  <th>அர்த்தம்</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${tableRowsHtml}
+              </tbody>
+            </table>
+          </div>
+          <div class="mm-detail-row" style="margin-top: 8px;">
+            <span class="mm-detail-label">பெயரின் சிறப்பு:</span> ${data.specialty}
+          </div>
+        </div>
+      `;
+
+        document.body.classList.add("modal-sheet-open");
+        meaningModalBackdrop.classList.add("open");
+        meaningModalBackdrop.setAttribute("aria-hidden", "false");
+        if (meaningModalSheet) {
+          meaningModalSheet.style.transform = "";
+          meaningModalSheet.style.transition = "";
+        }
+        if (meaningModalBackdrop) {
+          meaningModalBackdrop.style.opacity = "";
+          meaningModalBackdrop.style.transition = "";
+        }
+
+        // Always reset scroll to the top
+        if (meaningModalBody) meaningModalBody.scrollTop = 0;
+        if (meaningModalSheet) meaningModalSheet.scrollTop = 0;
+        requestAnimationFrame(() => {
+          if (meaningModalBody) meaningModalBody.scrollTop = 0;
+        });
+      }
+
+      function closeMeaningModal() {
+        document.body.classList.remove("modal-sheet-open");
+        if (meaningModalBackdrop) {
+          meaningModalBackdrop.classList.remove("open");
+          meaningModalBackdrop.setAttribute("aria-hidden", "true");
+          meaningModalBackdrop.style.opacity = "";
+          meaningModalBackdrop.style.transition = "";
+        }
+        if (meaningModalSheet) {
+          meaningModalSheet.style.transform = "";
+          meaningModalSheet.style.transition = "";
+          meaningModalSheet.scrollTop = 0;
+        }
+        if (meaningModalBody) meaningModalBody.scrollTop = 0;
+        if (typeof resumeUniverseLoop === "function") resumeUniverseLoop();
+      }
+
+      if (meaningCloseBtn) {
+        meaningCloseBtn.addEventListener("click", closeMeaningModal);
+      }
+      if (meaningModalBackdrop) {
+        meaningModalBackdrop.addEventListener("click", (e) => {
+          if (e.target === meaningModalBackdrop) closeMeaningModal();
+        });
+      }
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeMeaningModal();
+      });
+
+      // Swipe down to dismiss modal sheet gesture
+      let sheetTouchStartY = 0;
+      let sheetTouchStartX = 0;
+      let sheetTouchCurrentY = 0;
+      let sheetTouchStartTime = 0;
+      let isDraggingModalSheet = false;
+      let canDragModalSheet = false;
+
+      if (meaningModalSheet) {
+        meaningModalSheet.addEventListener(
+          "touchstart",
+          (e) => {
+            if (
+              !meaningModalBackdrop ||
+              !meaningModalBackdrop.classList.contains("open")
+            )
+              return;
+            const touch = e.touches[0];
+            sheetTouchStartY = touch.clientY;
+            sheetTouchStartX = touch.clientX;
+            sheetTouchCurrentY = touch.clientY;
+            sheetTouchStartTime = Date.now();
+
+            // Allow drag if initiated on handle, header, or when the sheet content is at top
+            const isHeaderOrHandle = Boolean(
+              e.target.closest(".modal-handle-bar, .meaning-modal-header"),
+            );
+            const isScrolledToTop =
+              !meaningModalBody || meaningModalBody.scrollTop <= 0;
+
+            if (isHeaderOrHandle || isScrolledToTop) {
+              canDragModalSheet = true;
+              isDraggingModalSheet = false;
+            } else {
+              canDragModalSheet = false;
+            }
+          },
+          { passive: true },
+        );
+
+        meaningModalSheet.addEventListener(
+          "touchmove",
+          (e) => {
+            if (!canDragModalSheet) return;
+            const touch = e.touches[0];
+            const deltaY = touch.clientY - sheetTouchStartY;
+            const deltaX = touch.clientX - sheetTouchStartX;
+
+            // If upward movement or horizontal scroll, let native scroll handle
+            if (deltaY <= 0) {
+              if (isDraggingModalSheet) {
+                meaningModalSheet.style.transform = "";
+                meaningModalSheet.style.transition = "";
+                meaningModalBackdrop.style.opacity = "";
+                isDraggingModalSheet = false;
+              }
+              return;
+            }
+
+            // When moving downward and vertical delta is greater than horizontal
+            if (Math.abs(deltaY) > Math.abs(deltaX) && deltaY > 6) {
+              if (meaningModalBody && meaningModalBody.scrollTop > 0) {
+                return;
+              }
+              isDraggingModalSheet = true;
+              if (e.cancelable) e.preventDefault();
+
+              meaningModalSheet.style.transition = "none";
+              meaningModalSheet.style.transform = `translateY(${deltaY}px)`;
+
+              // Dynamically fade backdrop with pull distance
+              const progress = Math.min(deltaY / 320, 1);
+              meaningModalBackdrop.style.opacity = `${1 - progress * 0.65}`;
+            }
+          },
+          { passive: false },
+        );
+
+        const handleTouchEnd = (e) => {
+          if (!canDragModalSheet) return;
+          canDragModalSheet = false;
+
+          if (!isDraggingModalSheet) return;
+          isDraggingModalSheet = false;
+
+          const touch = e.changedTouches ? e.changedTouches[0] : null;
+          const endY = touch ? touch.clientY : sheetTouchCurrentY;
+          const deltaY = endY - sheetTouchStartY;
+          const timeElapsed = Math.max(Date.now() - sheetTouchStartTime, 1);
+          const velocityY = deltaY / timeElapsed; // px per ms
+
+          meaningModalSheet.style.transition =
+            "transform 0.35s cubic-bezier(0.32, 0.72, 0, 1)";
+          meaningModalBackdrop.style.transition = "opacity 0.35s ease";
+
+          // Close if pulled down > 80px or swiped fast (> 0.32 px/ms)
+          if (deltaY > 80 || (velocityY > 0.32 && deltaY > 25)) {
+            document.body.classList.remove("modal-sheet-open");
+            meaningModalSheet.style.transform = "translateY(100%)";
+            meaningModalBackdrop.style.opacity = "0";
+            setTimeout(() => {
+              closeMeaningModal();
+              meaningModalSheet.style.transform = "";
+              meaningModalSheet.style.transition = "";
+              meaningModalBackdrop.style.transition = "";
+            }, 240);
+          } else {
+            // Elastic spring snapback
+            meaningModalSheet.style.transform = "translateY(0)";
+            meaningModalBackdrop.style.opacity = "1";
+            setTimeout(() => {
+              meaningModalSheet.style.transform = "";
+              meaningModalSheet.style.transition = "";
+              meaningModalBackdrop.style.transition = "";
+            }, 320);
+          }
+        };
+
+        meaningModalSheet.addEventListener("touchend", handleTouchEnd, {
+          passive: true,
+        });
+        meaningModalSheet.addEventListener("touchcancel", handleTouchEnd, {
+          passive: true,
+        });
+      }
+
+      // =========================================================================
+      // 4. KNOW MEANING BUTTON CONTROLLER
+      // =========================================================================
+      let knowMoreTimer = null;
+
+      function hideKnowMoreButton() {
+        clearTimeout(knowMoreTimer);
+        if (knowMoreWrap) knowMoreWrap.classList.remove("visible");
+      }
+
+      function showKnowMoreButton() {
+        clearTimeout(knowMoreTimer);
+        if (knowMoreWrap) knowMoreWrap.classList.add("visible");
+      }
+
+      if (knowMoreBtn) {
+        knowMoreBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openMeaningModal(activePerson);
+        });
+      }
+
+      // =========================================================================
+      // 5. MECHANICAL SPLIT-FLAP ENGINE (Direct Full Name Reveal & Unified Morph)
+      // =========================================================================
+      const FLAP_ALPHABET = " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+      let flapRafId = null;
+      let flapMergeTimer = null;
+
+      function cancelFlapAnimations() {
+        if (flapRafId !== null) {
+          cancelAnimationFrame(flapRafId);
+          flapRafId = null;
+        }
+        clearTimeout(flapMergeTimer);
+      }
+
+      function createFlapTiles(container, count) {
+        container.innerHTML = "";
+        const tiles = [];
+        for (let i = 0; i < count; i++) {
+          const tile = document.createElement("div");
+          tile.className = "s1-flap-tile";
+          tile.textContent = " ";
+          container.appendChild(tile);
+          tiles.push(tile);
+        }
+        return tiles;
+      }
+
+      function renderSplitFlap(person, isRevealed, animate) {
+        cancelFlapAnimations();
+
+        const r1Count = 4; // IRAA (4 letters)
+        const r2Count = 8; // UMAIYAZH (8 letters)
+        const r1Target = isRevealed ? "IRAA" : "    ";
+        const r2Target = isRevealed ? "UMAIYAZH" : "        ";
+
+        const tiles1 = createFlapTiles(s1Row1, r1Count);
+        const tiles2 = createFlapTiles(s1Row2, r2Count);
+        const taFirst = "ஐரா";
+        const taSecond = "உமையாழ்";
+
+        if (!isRevealed) {
+          if (s1PersonBlock) s1PersonBlock.classList.remove("merged");
+          if (s1TamilBadge) s1TamilBadge.innerHTML = "";
+          hideKnowMoreButton();
+          tiles1.forEach((t) => {
+            t.textContent = " ";
+          });
+          tiles2.forEach((t) => {
+            t.textContent = " ";
+          });
+          requestAnimationFrame(refreshObstacleCache);
+          return;
+        }
+
+        hideKnowMoreButton();
+        if (typeof clearParticles === "function") clearParticles();
+
+        if (!animate) {
+          tiles1.forEach((tile, idx) => {
+            tile.textContent = r1Target[idx] || " ";
+          });
+          tiles2.forEach((tile, idx) => {
+            tile.textContent = r2Target[idx] || " ";
+          });
+          if (s1TamilBadge)
+            s1TamilBadge.innerHTML = `<span class="s1-tamil-first">${taFirst}</span> <span class="s1-tamil-second">${taSecond}</span>`;
+          if (s1PersonBlock) s1PersonBlock.classList.add("merged");
+          requestAnimationFrame(refreshObstacleCache);
+          showKnowMoreButton();
+          if (typeof launchAmbientParticles === "function")
+            launchAmbientParticles(person, false);
+          return;
+        }
+
+        if (s1PersonBlock) s1PersonBlock.classList.remove("merged");
+        if (s1TamilBadge) s1TamilBadge.innerHTML = "";
+        requestAnimationFrame(refreshObstacleCache);
+
+        // Build unified single-RAF flap queue across both rows
+        const queue = [];
+        const enqueueGroup = (tiles, targetWord, baseDelay) => {
+          tiles.forEach((tile, idx) => {
+            queue.push({
+              tile,
+              targetChar: targetWord[idx] || " ",
+              startDelay: baseDelay + idx * 85,
+              maxFlaps: 12 + idx * 2,
+              count: 0,
+              lastTickAt: -1,
+              flipUntil: 0,
+              isFlipping: false,
+              done: false,
+            });
+          });
+        };
+
+        enqueueGroup(tiles1, r1Target, 0);
+        enqueueGroup(tiles2, r2Target, 320);
+
+        const startTime = performance.now();
+        function stepFlapQueue(now) {
+          const elapsed = now - startTime;
+          let allDone = true;
+
+          for (let i = 0; i < queue.length; i++) {
+            const item = queue[i];
+            if (item.isFlipping && now >= item.flipUntil) {
+              item.tile.classList.remove("flipping");
+              item.isFlipping = false;
+            }
+            if (item.done) continue;
+            allDone = false;
+
+            if (elapsed < item.startDelay) continue;
+            if (item.lastTickAt < 0 || now - item.lastTickAt >= 78) {
+              item.lastTickAt = now;
+              item.count++;
+              item.tile.classList.add("flipping");
+              item.isFlipping = true;
+              item.flipUntil = now + 62;
+
+              if (item.count >= item.maxFlaps) {
+                item.tile.textContent = item.targetChar;
+                item.done = true;
+              } else {
+                item.tile.textContent =
+                  FLAP_ALPHABET[
+                    Math.floor(Math.random() * FLAP_ALPHABET.length)
+                  ];
+              }
+            }
+          }
+
+          if (!allDone || queue.some((q) => q.isFlipping)) {
+            flapRafId = requestAnimationFrame(stepFlapQueue);
+          } else {
+            flapRafId = null;
+          }
+        }
+        flapRafId = requestAnimationFrame(stepFlapQueue);
+
+        const mergeDelay = Math.max(
+          2000,
+          320 + (r2Count - 1) * 85 + (12 + (r2Count - 1) * 2) * 78,
+        );
+
+        // Morph individual tiles into one unified large rectangle card upon reveal completion
+        flapMergeTimer = setTimeout(() => {
+          if (revealState[person]) {
+            if (s1TamilBadge)
+              s1TamilBadge.innerHTML = `<span class="s1-tamil-first">${taFirst}</span> <span class="s1-tamil-second">${taSecond}</span>`;
+            if (s1PersonBlock) s1PersonBlock.classList.add("merged");
+            requestAnimationFrame(refreshObstacleCache);
+            setTimeout(refreshObstacleCache, 400);
+            // Launch gentle ambient theme particle sparkles
+            if (typeof launchAmbientParticles === "function")
+              launchAmbientParticles(person, true);
+          }
+        }, mergeDelay);
+
+        // Show "Know Meaning" button smoothly after morphing
+        knowMoreTimer = setTimeout(() => {
+          showKnowMoreButton();
+        }, mergeDelay + 250);
+      }
+
+      // =========================================================================
+      // 6. GRAND GALAXY, SPIRAL NEBULA & DEEP SPACE CELESTIAL ENGINE (60 FPS CONTINUOUS)
+      // =========================================================================
+      function initGrandUniverse() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const cx = w * 0.5;
+        const cy = h * 0.5;
+
+        // 1. Deep Field Micro Stars with Astrophysical Spectral Classes (O, B, A, F, G, K, M)
+        const spectralPalette = [
+          "#bfdbfe", // Class O/B (Luminous Hot Blue)
+          "#93c5fd", // Class B (Electric Azure)
+          "#ffffff", // Class A (Diamond Pure White)
+          "#f8fafc", // Class F (Bright White)
+          "#fef08a", // Class G (Solar Golden Yellow)
+          "#fde047", // Class G (Warm Yellow)
+          "#fdba74", // Class K (Orange Giant)
+          "#f87171", // Class M (Cool Red Dwarf)
+        ];
+
+        deepStars = [];
+        for (let i = 0; i < 140; i++) {
+          deepStars.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            radius: 0.5 + Math.random() * 1.3,
+            phase: Math.random() * Math.PI * 2,
+            phaseSpeed: 0.015 + Math.random() * 0.025,
+            spectralColor:
+              spectralPalette[
+                Math.floor(Math.random() * spectralPalette.length)
+              ],
+          });
+        }
+
+        // 1b. Distant Deep-Field Background Galaxies (Hubble / Webb Ultra Deep Field Smudges & Spirals)
+        deepFieldGalaxies = [];
+        const gTypes = ["spiral", "elliptical", "needle"];
+        for (let i = 0; i < 36; i++) {
+          deepFieldGalaxies.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            type: gTypes[Math.floor(Math.random() * gTypes.length)],
+            radius: 2.2 + Math.random() * 4.2,
+            tilt: Math.random() * Math.PI,
+            aspect: 0.25 + Math.random() * 0.55,
+            color: [
+              "rgba(254, 240, 138, ",
+              "rgba(253, 186, 116, ",
+              "rgba(186, 230, 253, ",
+              "rgba(244, 114, 182, ",
+            ][Math.floor(Math.random() * 4)],
+            alpha: 0.12 + Math.random() * 0.18,
+          });
+        }
+
+        // 2. Rotating Double Spiral Galaxy Arms (240 Stars)
+        galaxyStars = [];
+        const numArms = 2;
+        const starsPerArm = 120;
+        const maxDist = Math.min(w, h) * 0.72;
+
+        for (let arm = 0; arm < numArms; arm++) {
+          const armOffset = (arm * Math.PI * 2) / numArms;
+          for (let i = 0; i < starsPerArm; i++) {
+            const progress = (i + 1) / starsPerArm;
+            const dist = 25 + Math.pow(progress, 1.35) * maxDist;
+            const theta = armOffset + dist / 42 + (Math.random() - 0.5) * 0.45;
+            const perpSpread = (Math.random() - 0.5) * (18 + progress * 42);
+
+            galaxyStars.push({
+              arm: arm,
+              dist: dist,
+              theta: theta,
+              perpSpread: perpSpread,
+              radius: 1.0 + Math.random() * 2.2,
+              phase: Math.random() * Math.PI * 2,
+              phaseSpeed: 0.02 + Math.random() * 0.03,
+              isCore: progress < 0.2,
+            });
+          }
+        }
+
+        // 3. Volumetric Nebula Gas Nodes (Randomized orbits and scales)
+        nebulaNodes = [];
+        for (let i = 0; i < 4; i++) {
+          nebulaNodes.push({
+            angle: Math.random() * Math.PI * 2,
+            dist: 90 + Math.random() * 180,
+            radius: 240 + Math.random() * 160,
+            speed:
+              (Math.random() > 0.5 ? 1 : -1) *
+              (0.0004 + Math.random() * 0.0004),
+          });
+        }
+
+        // 4. Major Beacon Stars with 4-Point Radiant Diffraction Crosses (Randomized positions)
+        majorStars = [];
+        for (let i = 0; i < 18; i++) {
+          majorStars.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            spikeSize: 8 + Math.random() * 10,
+            coreRadius: 1.8 + Math.random() * 1.5,
+            phase: Math.random() * Math.PI * 2,
+            phaseSpeed: 0.025 + Math.random() * 0.03,
+          });
+        }
+
+        // 5. Connected Constellation Nodes (Randomized positions)
+        constellationStars = [];
+        const cCount = Math.min(36, Math.floor(w / 34));
+        for (let i = 0; i < cCount; i++) {
+          constellationStars.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            vx: (Math.random() - 0.5) * 0.22,
+            vy: (Math.random() - 0.5) * 0.22,
+            radius: 1.2 + Math.random() * 1.8,
+            phase: Math.random() * Math.PI * 2,
+            phaseSpeed: 0.02 + Math.random() * 0.025,
+          });
+        }
+
+        // 6. Iconic Space Movie Fleet & Deep Space Relics (Interstellar, 2001, Star Wars, Hail Mary, Martian, Star Trek, Expanse, Gravity, WALL-E, NASA)
+        const satFleetTypes = [
+          "endurance", // Interstellar (Spinning 12-pod ring station + Ranger/Lander)
+          "tars", // Interstellar (Articulated robot floating in EVA)
+          "discovery_one", // 2001: A Space Odyssey (140m antenna spine + command sphere)
+          "monolith", // 2001: A Space Odyssey (1:4:9 pitch black monolith artifact)
+          "millennium_falcon", // Star Wars (YT-1300 freighter + glowing cyan sublight drive)
+          "x_wing", // Star Wars (T-65B X-Wing S-foils attack position)
+          "hail_mary", // Project Hail Mary (Spin drive astrophage light-cone + cable centrifuge)
+          "blip_a", // Project Hail Mary (Rocky's xenonite hexagonal crystal ship)
+          "hermes", // The Martian (Rotating gravity habitat ring + blue VASIMR drive)
+          "enterprise", // Star Trek (NCC-1701 Saucer + Bussard ramscoops + warp nacelles)
+          "rocinante", // The Expanse (Corvette frigate + PDC turrets + Epstein fusion plume)
+          "astronaut_mmu", // Gravity (EVA Astronaut with MMU & cold gas nitrogen thruster puffs)
+          "walle_eva", // WALL-E (Robot with red fire extinguisher CO2 vapour jet propulsion)
+          "eve_probe", // WALL-E (EVE sleek floating white probe with glowing blue LED eyes)
+          "axiom_cruiser", // WALL-E (The Axiom luxury interstellar generation flagship)
+          "iss", // Real Space Legend (International Space Station)
+          "jwst", // Real Space Legend (James Webb Space Telescope)
+          "voyager", // Real Space Legend (Voyager 1 Deep Space Probe)
+        ];
+        const isMobile = w < 768;
+        const activeFleetTypes = isMobile
+          ? satFleetTypes.slice(
+              0,
+              Math.max(1, Math.round(satFleetTypes.length * 0.25)),
+            )
+          : satFleetTypes;
+        spaceSatellites = activeFleetTypes.map((type, idx) => {
+          const ang = Math.random() * Math.PI * 2;
+          const spd = 0.16 + Math.random() * 0.14;
+          return {
+            type: type,
+            x: Math.random() * w,
+            y: Math.random() * h,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            angle: ang,
+            beaconPhase: Math.random() * Math.PI * 2,
+            beaconCol: idx % 2 === 0 ? "#38bdf8" : "#f472b6",
+            rotSpeed: (Math.random() - 0.5) * 0.04,
+          };
+        });
+
+        // 7. Wandering Rocky Asteroids & Meteoroids (14 craggy tumbling asteroids on desktop, 25% on mobile)
+        wanderingAsteroids = [];
+        const asteroidCount = isMobile
+          ? Math.max(1, Math.round(14 * 0.25))
+          : 14;
+        for (let i = 0; i < asteroidCount; i++) {
+          const rad = 2.2 + Math.random() * 4.2;
+          const pts = [];
+          const numPts = 6 + Math.floor(Math.random() * 3);
+          for (let p = 0; p < numPts; p++) {
+            const a = (p * Math.PI * 2) / numPts;
+            const r = rad * (0.75 + Math.random() * 0.45);
+            pts.push({ x: Math.cos(a) * r, y: Math.sin(a) * r });
+          }
+          const ang = Math.random() * Math.PI * 2;
+          const spd = 0.12 + Math.random() * 0.22;
+          wanderingAsteroids.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            radius: rad,
+            points: pts,
+            rotation: Math.random() * Math.PI * 2,
+            rotSpeed: (Math.random() - 0.5) * 0.035,
+            color: i % 2 === 0 ? "#64748b" : "#475569",
+          });
+        }
+
+        // 8. Deep-Space Comets with Dual Ion & Dust Tails (3 Comets on desktop, 1 on mobile)
+        const cometColors = ["cyan", "rose", "gold"];
+        cosmicComets = [];
+        const cometCount = isMobile ? 1 : 3;
+        for (let i = 0; i < cometCount; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const spd = 0.18 + Math.random() * 0.12;
+          cosmicComets.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            tailLen: 42 + Math.random() * 20,
+            col: cometColors[i % 3],
+          });
+        }
+
+        // 9. Revolving Binary Star Pairs (3 Systems on desktop, 1 on mobile)
+        const binaryConfigs = [
+          { c1: "#38bdf8", c2: "#fde047", r1: 2.2, r2: 1.8 },
+          { c1: "#f472b6", c2: "#ffffff", r1: 2.4, r2: 1.6 },
+          { c1: "#4ade80", c2: "#38bdf8", r1: 2.0, r2: 1.8 },
+        ];
+        const activeBinaryConfigs = isMobile
+          ? binaryConfigs.slice(0, 1)
+          : binaryConfigs;
+        binaryStarSystems = activeBinaryConfigs.map((cfg) => ({
+          x: (0.08 + Math.random() * 0.84) * w,
+          y: (0.08 + Math.random() * 0.84) * h,
+          angle: Math.random() * Math.PI * 2,
+          speed:
+            (Math.random() > 0.5 ? 1 : -1) * (0.02 + Math.random() * 0.012),
+          dist: 8 + Math.random() * 4,
+          ...cfg,
+        }));
+
+        // 10. Deep-Space Ring Nebulae & Supernova Remnants (3 Nebulae on desktop, 1 on mobile)
+        const nebCols = [
+          "rgba(56, 189, 248, ",
+          "rgba(244, 114, 182, ",
+          "rgba(192, 132, 252, ",
+        ];
+        deepSpaceNebulaRings = [];
+        const nebCount = isMobile ? 1 : 3;
+        for (let i = 0; i < nebCount; i++) {
+          deepSpaceNebulaRings.push({
+            x: (0.08 + Math.random() * 0.84) * w,
+            y: (0.08 + Math.random() * 0.84) * h,
+            radius: 20 + Math.random() * 10,
+            col: nebCols[i % 3],
+            pulse: Math.random() * Math.PI * 2,
+          });
+        }
+
+        // 11. Celestial Pulsars with Sweeping Radiation Beams (3 Pulsars on desktop, 1 on mobile)
+        const pulsarCols = [
+          "rgba(56, 189, 248, ",
+          "rgba(244, 114, 182, ",
+          "rgba(253, 224, 71, ",
+        ];
+        pulsarBeacons = [];
+        const pulsarCount = isMobile ? 1 : 3;
+        for (let i = 0; i < pulsarCount; i++) {
+          pulsarBeacons.push({
+            x: (0.08 + Math.random() * 0.84) * w,
+            y: (0.08 + Math.random() * 0.84) * h,
+            beamAngle: Math.random() * Math.PI * 2,
+            spinSpeed:
+              (Math.random() > 0.5 ? 1 : -1) * (0.038 + Math.random() * 0.018),
+            size: 1.8 + Math.random() * 0.8,
+            col: pulsarCols[i % 3],
+          });
+        }
+
+        // 12. Deep Field Mini Black Hole Accretion Lens (RANDOM locations)
+        blackHoles = [];
+        for (let i = 0; i < 2; i++) {
+          blackHoles.push({
+            x: (0.12 + Math.random() * 0.76) * w,
+            y: (0.12 + Math.random() * 0.76) * h,
+            radius: 12 + Math.random() * 4,
+            angle: Math.random() * Math.PI * 2,
+            spinSpeed:
+              (Math.random() > 0.5 ? 1 : -1) * (0.016 + Math.random() * 0.01),
+          });
+        }
+
+        // 13. Globular Star Clusters (4 Clusters at RANDOM locations)
+        globularClusters = [];
+        for (let i = 0; i < 4; i++) {
+          const clusterRadius = 20 + Math.random() * 8;
+          const starCount = 24 + Math.floor(Math.random() * 12);
+          const cStars = [];
+          for (let j = 0; j < starCount; j++) {
+            const angle = Math.random() * Math.PI * 2;
+            const r = Math.pow(Math.random(), 1.8) * clusterRadius;
+            cStars.push({
+              x: Math.cos(angle) * r,
+              y: Math.sin(angle) * r,
+              radius: 0.6 + Math.random() * 1.1,
+              phase: Math.random() * Math.PI * 2,
+              phaseSpeed: 0.02 + Math.random() * 0.03,
+            });
+          }
+          globularClusters.push({
+            x: (0.08 + Math.random() * 0.84) * w,
+            y: (0.08 + Math.random() * 0.84) * h,
+            radius: clusterRadius,
+            stars: cStars,
+          });
+        }
+
+        // Pre-bake static Galactic Core Beacon + 36 Deep-Field Galaxies onto offscreen canvas
+        buildOffscreenLayers(w, h);
+        window.__starsInitialized = true;
+      }
+
+      function buildOffscreenLayers(w, h) {
+        if (!nebulaSprite) {
+          nebulaSprite = document.createElement("canvas");
+          nebulaSprite.width = 256;
+          nebulaSprite.height = 256;
+          const nCtx = nebulaSprite.getContext("2d");
+          if (nCtx) {
+            const nGrad = nCtx.createRadialGradient(128, 128, 0, 128, 128, 128);
+            nGrad.addColorStop(0, "rgba(162, 28, 97, 0.08)");
+            nGrad.addColorStop(0.5, "rgba(60, 10, 40, 0.04)");
+            nGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
+            nCtx.fillStyle = nGrad;
+            nCtx.fillRect(0, 0, 256, 256);
+          }
+        }
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        if (!bgGalaxyCanvas) {
+          bgGalaxyCanvas = document.createElement("canvas");
+        }
+        bgGalaxyCanvas.width = Math.max(1, Math.floor(w * dpr));
+        bgGalaxyCanvas.height = Math.max(1, Math.floor(h * dpr));
+        const bCtx = bgGalaxyCanvas.getContext("2d");
+        if (!bCtx) return;
+
+        bCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        bCtx.clearRect(0, 0, w, h);
+
+        const cx = w * 0.5;
+        const cy = h * 0.5;
+        const coreR = Math.min(w, h) * 0.45;
+        const coreGrad = bCtx.createRadialGradient(cx, cy, 0, cx, cy, coreR);
+        coreGrad.addColorStop(0, "rgba(254, 240, 138, 0.16)");
+        coreGrad.addColorStop(0.45, "rgba(190, 24, 93, 0.06)");
+        coreGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
+        bCtx.fillStyle = coreGrad;
+        bCtx.beginPath();
+        bCtx.arc(cx, cy, coreR, 0, Math.PI * 2);
+        bCtx.fill();
+
+        for (let g of deepFieldGalaxies) {
+          bCtx.save();
+          bCtx.translate(g.x, g.y);
+          bCtx.rotate(g.tilt);
+          bCtx.scale(1, g.aspect);
+
+          const gGrad = bCtx.createRadialGradient(0, 0, 0, 0, 0, g.radius);
+          gGrad.addColorStop(0, g.color + g.alpha * 1.5 + ")");
+          gGrad.addColorStop(0.45, g.color + g.alpha * 0.7 + ")");
+          gGrad.addColorStop(1, g.color + "0)");
+
+          bCtx.fillStyle = gGrad;
+          bCtx.beginPath();
+          bCtx.arc(0, 0, g.radius, 0, Math.PI * 2);
+          bCtx.fill();
+
+          bCtx.fillStyle = "#ffffff";
+          bCtx.beginPath();
+          bCtx.arc(0, 0, 0.5, 0, Math.PI * 2);
+          bCtx.fill();
+
+          bCtx.restore();
+        }
+      }
+
+      function resizeParticleCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        if (particleCanvas) {
+          particleCanvas.width = window.innerWidth * dpr;
+          particleCanvas.height = window.innerHeight * dpr;
+          if (pCtx) {
+            pCtx.setTransform(1, 0, 0, 1, 0, 0);
+            pCtx.scale(dpr, dpr);
+          }
+        }
+        if (shootingStarCanvas) {
+          shootingStarCanvas.width = window.innerWidth * dpr;
+          shootingStarCanvas.height = window.innerHeight * dpr;
+          if (sCtx) {
+            sCtx.setTransform(1, 0, 0, 1, 0, 0);
+            sCtx.scale(dpr, dpr);
+          }
+        }
+        initGrandUniverse();
+        refreshObstacleCache();
+      }
+      window.addEventListener("resize", resizeParticleCanvas);
+      resizeParticleCanvas();
+
+      // Shooting Star / Meteor Spawner (supports optional tap origin coordinates)
+      function spawnShootingStar(originX, originY) {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const isInteractive =
+          typeof originX === "number" && typeof originY === "number";
+        const startX = isInteractive ? originX : Math.random() * w * 0.85;
+        const startY = isInteractive ? originY : Math.random() * h * 0.4;
+        const baseAngle = isInteractive
+          ? Math.atan2(startY - h * 0.5, startX - w * 0.5) +
+            (Math.random() - 0.5) * 0.7
+          : Math.PI / 4 + (Math.random() - 0.5) * 0.35;
+        const speed = isInteractive
+          ? 13 + Math.random() * 6
+          : 11 + Math.random() * 7;
+        const col =
+          isInteractive && Math.random() > 0.5
+            ? { r: 253, g: 224, b: 71 }
+            : { r: 244, g: 114, b: 182 };
+
+        shootingStars.push({
+          x: startX,
+          y: startY,
+          vx: Math.cos(baseAngle) * speed,
+          vy: Math.sin(baseAngle) * speed,
+          length: (isInteractive ? 110 : 140) + Math.random() * 120,
+          alpha: 1,
+          life: 0,
+          maxLife: 48,
+          color: col,
+        });
+      }
+
+      // Supernova Gravitational Shockwave
+      function triggerSupernovaShockwave(x, y) {
+        const col = { r: 244, g: 114, b: 182 };
+
+        shockwaves.push({
+          x: x || window.innerWidth * 0.5,
+          y: y || window.innerHeight * 0.5,
+          radius: 15,
+          maxRadius: Math.max(window.innerWidth, window.innerHeight) * 0.82,
+          alpha: 0.9,
+          color: col,
+          speed: 15,
+        });
+      }
+
+      // Hyperspace Warp Star-Burst
+      function triggerHyperspaceWarp() {
+        warpStars = [];
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const col = { r: 244, g: 114, b: 182 };
+
+        for (let i = 0; i < 80; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const dist = 15 + Math.random() * 80;
+          const speed = 15 + Math.random() * 22;
+          warpStars.push({
+            x: w * 0.5 + Math.cos(angle) * dist,
+            y: h * 0.5 + Math.sin(angle) * dist,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            length: 18 + Math.random() * 38,
+            alpha: 1,
+            life: 0,
+            maxLife: 28,
+            color: col,
+          });
+        }
+      }
+
+      function createParticle(person, isBurst = false) {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+
+        const startX = isBurst
+          ? w * 0.5 + (Math.random() - 0.5) * Math.min(w * 0.75, 460)
+          : Math.random() * w;
+        const startY = isBurst
+          ? h * 0.5 + (Math.random() - 0.5) * 160
+          : h * 0.65 + Math.random() * h * 0.3;
+
+        const colorPalette = [
+          { r: 244, g: 114, b: 182 },
+          { r: 251, g: 207, b: 232 },
+          { r: 253, g: 224, b: 71 },
+          { r: 254, g: 240, b: 138 },
+          { r: 219, g: 39, b: 119 },
+        ];
+
+        const col =
+          colorPalette[Math.floor(Math.random() * colorPalette.length)];
+        const types = ["star", "sparkle", "orb", "diamond"];
+        const type = types[Math.floor(Math.random() * types.length)];
+
+        const speedMult = isBurst ? 1.4 : 0.8;
+        const angle = isBurst
+          ? Math.random() * Math.PI * 2
+          : -Math.PI / 2 + (Math.random() - 0.5) * 0.8;
+        const speed = (0.5 + Math.random() * 1.6) * speedMult;
+
+        return {
+          x: startX,
+          y: startY,
+          vx: Math.cos(angle) * (isBurst ? speed * 0.9 : speed * 0.4),
+          vy: isBurst
+            ? Math.sin(angle) * speed * 0.8 - 0.5
+            : -0.4 - Math.random() * 0.9,
+          size: 3.5 + Math.random() * 5.5,
+          alpha: 0,
+          targetAlpha: 0.55 + Math.random() * 0.4,
+          fadeSpeed: 0.014 + Math.random() * 0.016,
+          color: col,
+          type: type,
+          rotation: Math.random() * Math.PI * 2,
+          rotSpeed: (Math.random() - 0.5) * 0.05,
+          wobble: Math.random() * Math.PI * 2,
+          wobbleSpeed: 0.025 + Math.random() * 0.03,
+          life: 0,
+          maxLife: 150 + Math.random() * 90,
+        };
+      }
+
+      function drawStarShape(ctx, cx, cy, spikes, outerRadius, innerRadius) {
+        let rot = (Math.PI / 2) * 3;
+        let x = cx;
+        let y = cy;
+        const step = Math.PI / spikes;
+
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - outerRadius);
+        for (let i = 0; i < spikes; i++) {
+          x = cx + Math.cos(rot) * outerRadius;
+          y = cy + Math.sin(rot) * outerRadius;
+          ctx.lineTo(x, y);
+          rot += step;
+
+          x = cx + Math.cos(rot) * innerRadius;
+          y = cy + Math.sin(rot) * innerRadius;
+          ctx.lineTo(x, y);
+          rot += step;
+        }
+        ctx.lineTo(cx, cy - outerRadius);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      function launchAmbientParticles(person, isCelebration = true) {
+        if (!pCtx) return;
+        const count = isCelebration ? 84 : 28;
+        for (let i = 0; i < count; i++) {
+          particles.push(createParticle(person, isCelebration));
+        }
+        if (isCelebration) {
+          const cx = window.innerWidth * 0.5;
+          const cy = window.innerHeight * 0.5;
+
+          // Concentric dual supernova shockwaves & Yazh musical string ripples
+          triggerSupernovaShockwave(cx, cy, person);
+          triggerYazhHarmonics(cx, cy);
+          setTimeout(() => {
+            triggerSupernovaShockwave(cx, cy, person);
+          }, 160);
+
+          // Multi-meteor shooting star shower
+          spawnShootingStar();
+          setTimeout(spawnShootingStar, 120);
+          setTimeout(spawnShootingStar, 280);
+
+          // Flash celestial solar corona flare behind card
+          if (celestialCorona) {
+            celestialCorona.style.transform = "scale(1.32)";
+            celestialCorona.style.opacity = "1";
+            setTimeout(() => {
+              celestialCorona.style.transform = "";
+              celestialCorona.style.opacity = "";
+            }, 850);
+          }
+        }
+        particleEndTime = Date.now() + 6500;
+      }
+
+      function triggerYazhHarmonics(cx, cy) {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const halfSpan = Math.min(w * 0.44, 420);
+        const yStep = Math.min(h * 0.065, 44);
+        const offsets = [-2, -1, 0, 1, 2];
+        const colors = [
+          "244, 114, 182",
+          "251, 207, 232",
+          "253, 224, 71",
+          "251, 207, 232",
+          "244, 114, 182",
+        ];
+        offsets.forEach((mult, idx) => {
+          yazhWaves.push({
+            cx: cx,
+            cy: cy + mult * yStep,
+            halfSpan: halfSpan * (1 - Math.abs(mult) * 0.09),
+            harmonic: 2 + (idx % 3),
+            amp: 26 - Math.abs(mult) * 3,
+            freq: 0.24 + idx * 0.035,
+            life: -idx * 5,
+            maxLife: 135,
+            rgb: colors[idx],
+          });
+        });
+      }
+
+      function clearParticles() {
+        particles = [];
+        shockwaves = [];
+        yazhWaves = [];
+        warpStars = [];
+        shootingStars = [];
+        collisionSparks = [];
+        if (sCtx) {
+          sCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        }
+      }
+
+      // =========================================================================
+      // OBSTACLE RECTANGLES DETECTION & DYNAMIC BOUNCE PHYSICS ENGINE
+      // Small rectangles (unrevealed flap tiles) and Big rectangle (revealed merged card)
+      // =========================================================================
+      function refreshObstacleCache() {
+        const obstacles = [];
+        if (s1PersonBlock) {
+          if (s1PersonBlock.classList.contains("merged")) {
+            const r = s1PersonBlock.getBoundingClientRect();
+            if (r.width > 0 && r.height > 0) {
+              obstacles.push({
+                left: r.left - 2,
+                top: r.top - 2,
+                right: r.right + 2,
+                bottom: r.bottom + 2,
+              });
+            }
+          } else {
+            const tiles = s1PersonBlock.querySelectorAll(".s1-flap-tile");
+            if (tiles.length > 0) {
+              for (let i = 0; i < tiles.length; i++) {
+                const r = tiles[i].getBoundingClientRect();
+                if (r.width > 0 && r.height > 0) {
+                  obstacles.push({
+                    left: r.left - 1,
+                    top: r.top - 1,
+                    right: r.right + 1,
+                    bottom: r.bottom + 1,
+                  });
+                }
+              }
+            } else if (s1Card) {
+              const r = s1Card.getBoundingClientRect();
+              if (r.width > 0 && r.height > 0) {
+                obstacles.push({
+                  left: r.left,
+                  top: r.top,
+                  right: r.right,
+                  bottom: r.bottom,
+                });
+              }
+            }
+          }
+        }
+        cachedObstacles = obstacles;
+      }
+
+      function spawnCollisionSparks(x, y, color) {
+        const count = 5 + Math.floor(Math.random() * 4);
+        for (let i = 0; i < count; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const spd = 1.2 + Math.random() * 2.5;
+          collisionSparks.push({
+            x: x,
+            y: y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            size: 1.2 + Math.random() * 1.8,
+            alpha: 1,
+            life: 0,
+            maxLife: 15 + Math.floor(Math.random() * 10),
+            color: color || "#38bdf8",
+          });
+        }
+      }
+
+      function resolveObstacleBounce(obj, r, obstacles, options = {}) {
+        if (!obstacles || obstacles.length === 0) return false;
+
+        for (let i = 0; i < obstacles.length; i++) {
+          const box = obstacles[i];
+
+          // AABB check with collision radius
+          if (
+            obj.x + r < box.left ||
+            obj.x - r > box.right ||
+            obj.y + r < box.top ||
+            obj.y - r > box.bottom
+          ) {
+            continue;
+          }
+
+          const dLeft = obj.x + r - box.left;
+          const dRight = box.right - (obj.x - r);
+          const dTop = obj.y + r - box.top;
+          const dBottom = box.bottom - (obj.y - r);
+
+          const minD = Math.min(dLeft, dRight, dTop, dBottom);
+          let bounced = false;
+
+          if (minD === dLeft) {
+            obj.x = box.left - r - 1;
+            obj.vx = -Math.abs(obj.vx || 0.22);
+            bounced = true;
+          } else if (minD === dRight) {
+            obj.x = box.right + r + 1;
+            obj.vx = Math.abs(obj.vx || 0.22);
+            bounced = true;
+          } else if (minD === dTop) {
+            obj.y = box.top - r - 1;
+            obj.vy = -Math.abs(obj.vy || 0.22);
+            bounced = true;
+          } else if (minD === dBottom) {
+            obj.y = box.bottom + r + 1;
+            obj.vy = Math.abs(obj.vy || 0.22);
+            bounced = true;
+          }
+
+          if (bounced) {
+            if (options.updateAngle) {
+              obj.angle = Math.atan2(obj.vy, obj.vx);
+            }
+            if (options.spinChange && obj.rotSpeed !== undefined) {
+              obj.rotSpeed = -obj.rotSpeed * (0.85 + Math.random() * 0.3);
+            }
+            if (options.spawnSpark) {
+              spawnCollisionSparks(
+                obj.x,
+                obj.y,
+                options.sparkColor || "#38bdf8",
+              );
+            }
+            return true;
+          }
+        }
+        return false;
+      }
+
+      // =========================================================================
+      // CONTINUOUS 60 FPS GRAND UNIVERSE & GALAXY SIMULATION LOOP
+      // =========================================================================
+      function resumeUniverseLoop() {
+        if (particleAnimationId === null && !document.hidden) {
+          lastFrameTime = 0;
+          particleAnimationId = requestAnimationFrame(animateGrandUniverse);
+        }
+      }
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          if (particleAnimationId !== null) {
+            cancelAnimationFrame(particleAnimationId);
+            particleAnimationId = null;
+          }
+          lastFrameTime = 0;
+        } else {
+          resumeUniverseLoop();
+        }
+      });
+
+      function animateGrandUniverse(frameTs) {
+        if (
+          document.hidden ||
+          (meaningModalBackdrop &&
+            meaningModalBackdrop.classList.contains("open"))
+        ) {
+          particleAnimationId = null;
+          lastFrameTime = 0;
+          return;
+        }
+
+        if (!pCtx || !particleCanvas) {
+          particleAnimationId = requestAnimationFrame(animateGrandUniverse);
+          return;
+        }
+
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const cx = w * 0.5;
+        const cy = h * 0.5;
+        const now = Date.now();
+        const dt = lastFrameTime
+          ? Math.min(3, (frameTs - lastFrameTime) / 16.6667)
+          : 1;
+        lastFrameTime = frameTs;
+        const obstacles = cachedObstacles;
+
+        pCtx.clearRect(0, 0, w, h);
+        if (sCtx) {
+          sCtx.clearRect(0, 0, w, h);
+        }
+
+        // Continuous Galaxy Angular Rotation (Delta-Time Normalized)
+        galaxyAngle -= 0.0016 * dt;
+
+        // 1. VOLUMETRIC COSMIC NEBULA GAS CLOUDS (Pre-baked offscreen sprite)
+        if (nebulaSprite) {
+          for (let node of nebulaNodes) {
+            node.angle += node.speed * dt;
+            const nx = cx + Math.cos(node.angle) * node.dist;
+            const ny = cy + Math.sin(node.angle) * node.dist;
+            const pulse = Math.sin(now * 0.001 + node.dist) * 20;
+            const r = node.radius + pulse;
+            pCtx.drawImage(nebulaSprite, nx - r, ny - r, r * 2, r * 2);
+          }
+        }
+
+        // 2 & 2a. PRE-BAKED GALACTIC CORE BEACON + 36 DEEP-FIELD GALAXIES (Single GPU blit)
+        if (bgGalaxyCanvas) {
+          pCtx.drawImage(bgGalaxyCanvas, 0, 0, w, h);
+        }
+
+        // =========================================================================
+        // 2b. ICONIC CINEMATIC SPACE MOVIE FLEET & DEEP-SPACE RELICS (Photorealistic CAD Shaders)
+        // =========================================================================
+        for (let sat of spaceSatellites) {
+          sat.x += sat.vx;
+          sat.y += sat.vy;
+
+          // Obstacle Rectangle Collision & Deflection (Small tiles & Big card)
+          let satRadius = 10;
+          let sparkCol = "#38bdf8";
+          if (sat.type === "iss") {
+            satRadius = 16;
+            sparkCol = "#38bdf8";
+          } else if (sat.type === "axiom_cruiser") {
+            satRadius = 16;
+            sparkCol = "#fef08a";
+          } else if (sat.type === "endurance") {
+            satRadius = 15;
+            sparkCol = "#f8fafc";
+          } else if (sat.type === "discovery_one") {
+            satRadius = 15;
+            sparkCol = "#ef4444";
+          } else if (sat.type === "enterprise") {
+            satRadius = 14;
+            sparkCol = "#38bdf8";
+          } else if (sat.type === "hermes") {
+            satRadius = 14;
+            sparkCol = "#0284c7";
+          } else if (sat.type === "hail_mary") {
+            satRadius = 14;
+            sparkCol = "#fef08a";
+          } else if (sat.type === "millennium_falcon") {
+            satRadius = 12;
+            sparkCol = "#38bdf8";
+          } else if (sat.type === "jwst") {
+            satRadius = 12;
+            sparkCol = "#facc15";
+          } else if (sat.type === "voyager") {
+            satRadius = 11;
+            sparkCol = "#fde047";
+          } else if (sat.type === "blip_a") {
+            satRadius = 11;
+            sparkCol = "#fbbf24";
+          } else if (sat.type === "rocinante") {
+            satRadius = 11;
+            sparkCol = "#60a5fa";
+          } else if (sat.type === "x_wing") {
+            satRadius = 10;
+            sparkCol = "#ef4444";
+          } else if (sat.type === "walle_eva") {
+            satRadius = 9;
+            sparkCol = "#facc15";
+          } else if (sat.type === "monolith") {
+            satRadius = 9;
+            sparkCol = "#ffffff";
+          } else if (sat.type === "eve_probe") {
+            satRadius = 8;
+            sparkCol = "#38bdf8";
+          } else if (sat.type === "astronaut_mmu") {
+            satRadius = 8;
+            sparkCol = "#ffffff";
+          } else if (sat.type === "tars") {
+            satRadius = 8;
+            sparkCol = "#4ade80";
+          }
+
+          resolveObstacleBounce(sat, satRadius, obstacles, {
+            updateAngle: true,
+            spawnSpark: true,
+            sparkColor: sparkCol,
+          });
+
+          if (sat.x < -50) sat.x = w + 50;
+          if (sat.x > w + 50) sat.x = -50;
+          if (sat.y < -50) sat.y = h + 50;
+          if (sat.y > h + 50) sat.y = -50;
+
+          sat.beaconPhase += 0.06;
+          const beaconIntensity = Math.max(0, Math.sin(sat.beaconPhase));
+          const beaconFlash = beaconIntensity > 0.75;
+
+          pCtx.save();
+          pCtx.translate(sat.x, sat.y);
+          pCtx.rotate(sat.angle);
+
+          if (sat.type === "endurance") {
+            // ---------------------------------------------------------------------
+            // THE ENDURANCE (Interstellar) - Continuous Centrifugal Artificial Gravity Ring
+            // ---------------------------------------------------------------------
+            sat.spin = (sat.spin || 0) + 0.024;
+            pCtx.rotate(sat.spin);
+
+            // Outer Ring Connecting Dual Truss Tracks & Cross Bracing
+            pCtx.strokeStyle = "rgba(148, 163, 184, 0.4)";
+            pCtx.lineWidth = 1.2;
+            pCtx.beginPath();
+            pCtx.arc(0, 0, 11.5, 0, Math.PI * 2);
+            pCtx.stroke();
+
+            pCtx.strokeStyle = "rgba(203, 213, 225, 0.75)";
+            pCtx.lineWidth = 0.6;
+            pCtx.beginPath();
+            pCtx.arc(0, 0, 10.2, 0, Math.PI * 2);
+            pCtx.stroke();
+
+            // Central Hub & 4 Radial Spoke Access Girders
+            pCtx.strokeStyle = "#94a3b8";
+            pCtx.lineWidth = 0.8;
+            for (let sp = 0; sp < 4; sp++) {
+              const a = (sp * Math.PI) / 2;
+              pCtx.beginPath();
+              pCtx.moveTo(0, 0);
+              pCtx.lineTo(Math.cos(a) * 11.5, Math.sin(a) * 11.5);
+              pCtx.stroke();
+
+              // Mid-spoke elevator transit pod
+              pCtx.fillStyle = "#f8fafc";
+              pCtx.fillRect(
+                Math.cos(a) * 5.5 - 0.7,
+                Math.sin(a) * 5.5 - 0.7,
+                1.4,
+                1.4,
+              );
+            }
+
+            // 12 Peripheral Box Habitat, Engine & Laboratory Pods
+            for (let m = 0; m < 12; m++) {
+              const a = (m * Math.PI * 2) / 12;
+              const mx = Math.cos(a) * 11.5;
+              const my = Math.sin(a) * 11.5;
+              pCtx.save();
+              pCtx.translate(mx, my);
+              pCtx.rotate(a + Math.PI / 2);
+
+              // Module base body
+              pCtx.fillStyle = m % 2 === 0 ? "#f8fafc" : "#e2e8f0";
+              pCtx.fillRect(-1.7, -1.3, 3.4, 2.6);
+
+              // High-contrast module panels
+              pCtx.fillStyle = "#0f172a";
+              pCtx.fillRect(-1.0, -0.7, 2.0, 1.4);
+
+              // Interior habitat warm window illumination
+              if (m % 3 === 0) {
+                pCtx.fillStyle = "#fef08a";
+                pCtx.fillRect(-0.6, -0.4, 1.2, 0.8);
+              }
+              pCtx.restore();
+            }
+
+            // Central Command Hub with Docked Ranger & Lander Shuttles
+            const hubGrad = pCtx.createRadialGradient(0, 0, 0.5, 0, 0, 3.2);
+            hubGrad.addColorStop(0, "#ffffff");
+            hubGrad.addColorStop(0.5, "#cbd5e1");
+            hubGrad.addColorStop(1, "#475569");
+            pCtx.fillStyle = hubGrad;
+            pCtx.beginPath();
+            pCtx.arc(0, 0, 3.0, 0, Math.PI * 2);
+            pCtx.fill();
+
+            // Docked Ranger 1 (Lifting Body Delta Arrowhead)
+            pCtx.fillStyle = "#0f172a";
+            pCtx.beginPath();
+            pCtx.moveTo(0, -2.8);
+            pCtx.lineTo(2.0, -5.2);
+            pCtx.lineTo(-2.0, -5.2);
+            pCtx.closePath();
+            pCtx.fill();
+            pCtx.fillStyle = "#ffffff";
+            pCtx.fillRect(-0.8, -4.8, 1.6, 1.2);
+
+            // Docked Lander (Heavy Cargo Shorter Craft on Opposite Side)
+            pCtx.fillStyle = "#0f172a";
+            pCtx.fillRect(-1.6, 2.8, 3.2, 2.0);
+            pCtx.fillStyle = "#cbd5e1";
+            pCtx.fillRect(-1.1, 3.1, 2.2, 1.4);
+
+            // Cold-gas RCS micro-plume bursts
+            if (Math.sin(sat.beaconPhase * 2.5) > 0.65) {
+              pCtx.fillStyle = "rgba(224, 242, 254, 0.75)";
+              pCtx.beginPath();
+              pCtx.arc(12.5, 0, 1.2, 0, Math.PI * 2);
+              pCtx.arc(-12.5, 0, 1.2, 0, Math.PI * 2);
+              pCtx.fill();
+            }
+
+            // Central Navigation Beacon Strobe
+            if (beaconFlash) {
+              pCtx.fillStyle = "#38bdf8";
+              pCtx.shadowColor = "#0ea5e9";
+              pCtx.shadowBlur = 6;
+              pCtx.beginPath();
+              pCtx.arc(0, 0, 1.2, 0, Math.PI * 2);
+              pCtx.fill();
+              pCtx.shadowBlur = 0;
+            }
+          } else if (sat.type === "tars") {
+            // ---------------------------------------------------------------------
+            // TARS / CASE (Interstellar) - Articulated Monolithic Robotic Companion
+            // ---------------------------------------------------------------------
+            sat.angle += sat.rotSpeed || 0.015;
+            const tWalk = Math.sin(sat.beaconPhase * 2.5) * 1.0;
+
+            // 4 Articulating Columns with Brushed Titanium Texture
+            const tGrad = pCtx.createLinearGradient(-4, -6.5, 4, 6.5);
+            tGrad.addColorStop(0, "#f1f5f9");
+            tGrad.addColorStop(0.25, "#94a3b8");
+            tGrad.addColorStop(0.65, "#334155");
+            tGrad.addColorStop(1, "#0f172a");
+
+            // Segment 1 (Leftmost)
+            pCtx.fillStyle = tGrad;
+            pCtx.fillRect(-4, -6.5 + tWalk * 0.5, 1.8, 13);
+            // Segment 2 (Left Center)
+            pCtx.fillRect(-2, -6.5 - tWalk * 0.5, 1.8, 13);
+            // Segment 3 (Right Center)
+            pCtx.fillRect(0.2, -6.5 + tWalk * 0.5, 1.8, 13);
+            // Segment 4 (Rightmost)
+            pCtx.fillRect(2.2, -6.5 - tWalk * 0.5, 1.8, 13);
+
+            // Metallic Panel Seams & Bevels
+            pCtx.strokeStyle = "rgba(255, 255, 255, 0.45)";
+            pCtx.lineWidth = 0.4;
+            for (let col = -4; col <= 4; col += 2) {
+              pCtx.strokeRect(col, -6.5, 1.8, 13);
+            }
+
+            // Computer Screen Matrix (Mini green/white data dots)
+            pCtx.fillStyle = "#4ade80";
+            pCtx.fillRect(-1.6, -1.0, 0.8, 0.8);
+            pCtx.fillRect(0.5, -1.0, 0.8, 0.8);
+            pCtx.fillRect(2.5, -1.0, 0.8, 0.8);
+
+            // Articulated Emerald Laser Scanner Slit Eye
+            pCtx.fillStyle = "#22c55e";
+            pCtx.shadowColor = "#4ade80";
+            pCtx.shadowBlur = 7;
+            pCtx.fillRect(-3.6, -4.2, 7.2, 1.0);
+            pCtx.shadowBlur = 0;
+          } else if (sat.type === "discovery_one") {
+            // ---------------------------------------------------------------------
+            // USS DISCOVERY ONE (2001: A Space Odyssey) - Spherical Command & Spine
+            // ---------------------------------------------------------------------
+            // Central Spinal Truss Backbone
+            pCtx.strokeStyle = "#94a3b8";
+            pCtx.lineWidth = 1.0;
+            pCtx.beginPath();
+            pCtx.moveTo(0, 0);
+            pCtx.lineTo(-20, 0);
+            pCtx.stroke();
+
+            // Spine Cargo / Fuel Module Ribs (Cross-braced structural boxes)
+            for (let rx = -4; rx >= -17; rx -= 2.8) {
+              pCtx.fillStyle = "#cbd5e1";
+              pCtx.fillRect(rx - 0.9, -1.8, 1.8, 3.6);
+              pCtx.fillStyle = "#1e293b";
+              pCtx.fillRect(rx - 0.5, -1.2, 1.0, 2.4);
+            }
+
+            // Parabolic High-Gain Communications Dish Antenna
+            pCtx.strokeStyle = "rgba(255, 255, 255, 0.85)";
+            pCtx.lineWidth = 0.7;
+            pCtx.beginPath();
+            pCtx.arc(-8, -3.8, 2.2, Math.PI * 0.15, Math.PI * 1.15);
+            pCtx.stroke();
+            pCtx.fillStyle = "#f8fafc";
+            pCtx.beginPath();
+            pCtx.arc(-8, -3.8, 0.6, 0, Math.PI * 2);
+            pCtx.fill();
+
+            // Spherical Command Module (54-foot Sphere with 3D Specular Shading)
+            const sphereGrad = pCtx.createRadialGradient(
+              2.6,
+              -1.4,
+              0.4,
+              2.2,
+              0,
+              4.6,
+            );
+            sphereGrad.addColorStop(0, "#ffffff");
+            sphereGrad.addColorStop(0.4, "#e2e8f0");
+            sphereGrad.addColorStop(0.75, "#94a3b8");
+            sphereGrad.addColorStop(1, "#1e293b");
+            pCtx.fillStyle = sphereGrad;
+            pCtx.beginPath();
+            pCtx.arc(3.6, 0, 4.4, 0, Math.PI * 2);
+            pCtx.fill();
+
+            // Command Bridge Equator Cockpit Window Seam
+            pCtx.fillStyle = "#0f172a";
+            pCtx.fillRect(6.2, -1.1, 1.6, 2.2);
+
+            // Recessed HAL 9000 Optical Eye (Glowing Red Eye with Iris Housing)
+            pCtx.fillStyle = "#0f172a";
+            pCtx.beginPath();
+            pCtx.arc(3.6, 0, 1.1, 0, Math.PI * 2);
+            pCtx.fill();
+            pCtx.fillStyle = "#ef4444";
+            pCtx.shadowColor = "#f87171";
+            pCtx.shadowBlur = 6;
+            pCtx.beginPath();
+            pCtx.arc(3.6, 0, 0.6, 0, Math.PI * 2);
+            pCtx.fill();
+            pCtx.shadowBlur = 0;
+
+            // Aft Nuclear Propulsion Assembly with Thermal Radiator Fins
+            pCtx.fillStyle = "#334155";
+            pCtx.fillRect(-23, -2.8, 3.6, 5.6);
+            pCtx.fillStyle = "#f97316";
+            pCtx.fillRect(-24.2, -1.8, 1.2, 3.6);
+          } else if (sat.type === "monolith") {
+            // ---------------------------------------------------------------------
+            // THE MONOLITH (TMA-1) - 1:4:9 Mathematical Void Monolith
+            // ---------------------------------------------------------------------
+            sat.angle += sat.rotSpeed || 0.008;
+
+            // Relativistic Gravitational Distortion Aura
+            pCtx.fillStyle = "rgba(254, 240, 138, 0.14)";
+            pCtx.beginPath();
+            pCtx.ellipse(0, 0, 5.5, 9.2, 0, 0, Math.PI * 2);
+            pCtx.fill();
+
+            // Pure Pitch-Black Void 1:4:9 Body
+            pCtx.fillStyle = "#000000";
+            pCtx.fillRect(-2.4, -7.2, 4.8, 14.4);
+
+            // Razor-Sharp Specular Chamfer Rim
+            pCtx.strokeStyle = "rgba(255, 255, 255, 0.75)";
+            pCtx.lineWidth = 0.6;
+            pCtx.strokeRect(-2.4, -7.2, 4.8, 14.4);
+
+            // Micro Star Light Edge Reflection
+            pCtx.strokeStyle = "rgba(56, 189, 248, 0.9)";
+            pCtx.lineWidth = 0.8;
+            pCtx.beginPath();
+            pCtx.moveTo(2.4, -7.2);
+            pCtx.lineTo(2.4, 7.2);
+            pCtx.stroke();
+          } else if (sat.type === "millennium_falcon") {
+            // ---------------------------------------------------------------------
+            // MILLENNIUM FALCON (Star Wars) - YT-1300 Light Freighter
+            // ---------------------------------------------------------------------
+            // 1. Glowing Cyan Sublight Ion Engine Bar (Rear Arc Flame)
+            const fEngine = pCtx.createRadialGradient(-7, 0, 0.5, -9, 0, 6);
+            fEngine.addColorStop(0, "rgba(224, 242, 254, 1)");
+            fEngine.addColorStop(0.3, "rgba(56, 189, 248, 0.9)");
+            fEngine.addColorStop(0.7, "rgba(14, 165, 233, 0.35)");
+            fEngine.addColorStop(1, "rgba(14, 165, 233, 0)");
+            pCtx.fillStyle = fEngine;
+            pCtx.beginPath();
+            pCtx.ellipse(-8.5, 0, 5.2, 2.6, 0, 0, Math.PI * 2);
+            pCtx.fill();
+
+            // 2. Circular Main Saucer Hull with Armor Plating Gradient
+            const fHull = pCtx.createRadialGradient(0, 0, 1.2, 0, 0, 8.0);
+            fHull.addColorStop(0, "#f8fafc");
+            fHull.addColorStop(0.5, "#cbd5e1");
+            fHull.addColorStop(0.85, "#94a3b8");
+            fHull.addColorStop(1, "#475569");
+            pCtx.fillStyle = fHull;
+            pCtx.beginPath();
+            pCtx.arc(0, 0, 7.6, 0, Math.PI * 2);
+            pCtx.fill();
+
+            // Circular Heat Exhaust Vents & Blast Plating
+            pCtx.fillStyle = "#334155";
+            pCtx.beginPath();
+            pCtx.arc(-3.2, -2.8, 1.1, 0, Math.PI * 2);
+            pCtx.arc(-3.2, 2.8, 1.1, 0, Math.PI * 2);
+            pCtx.arc(-5.2, 0, 1.1, 0, Math.PI * 2);
+            pCtx.fill();
+
+            // Red Rebel Accent Armor Panels
+            pCtx.fillStyle = "#ef4444";
+            pCtx.fillRect(-1.5, -5.2, 2.2, 1.0);
+            pCtx.fillRect(-1.5, 4.2, 2.2, 1.0);
+
+            // 3. Forward Freight Mandibles & Central Trench
+            pCtx.fillStyle = "#cbd5e1";
+            // Upper Mandible
+            pCtx.beginPath();
+            pCtx.moveTo(4.2, -4.5);
+            pCtx.lineTo(10.2, -3.4);
+            pCtx.lineTo(10.2, -0.9);
+            pCtx.lineTo(4.2, -0.9);
+            pCtx.closePath();
+            pCtx.fill();
+            // Lower Mandible
+            pCtx.beginPath();
+            pCtx.moveTo(4.2, 4.5);
+            pCtx.lineTo(10.2, 3.4);
+            pCtx.lineTo(10.2, 0.9);
+            pCtx.lineTo(4.2, 0.9);
+            pCtx.closePath();
+            pCtx.fill();
+
+            // Mandible Inner Trench Lighting & Details
+            pCtx.fillStyle = "#1e293b";
+            pCtx.fillRect(4.5, -0.7, 5.0, 1.4);
+
+            // 4. Offset Starboard Cockpit & Access Tunnel
+            pCtx.fillStyle = "#94a3b8";
+            pCtx.fillRect(2.2, -7.8, 4.8, 2.4);
+            const cpitGrad = pCtx.createLinearGradient(5, -7.6, 7.2, -6.0);
+            cpitGrad.addColorStop(0, "#38bdf8");
+            cpitGrad.addColorStop(0.5, "#0284c7");
+            cpitGrad.addColorStop(1, "#0f172a");
+            pCtx.fillStyle = cpitGrad;
+            pCtx.beginPath();
+            pCtx.arc(6.2, -6.6, 1.4, 0, Math.PI * 2);
+            pCtx.fill();
+
+            // 5. Dorsal Quad-Laser Turret & Round Radar Dish (Rectenna)
+            pCtx.fillStyle = "#334155";
+            pCtx.beginPath();
+            pCtx.arc(0, 0, 1.8, 0, Math.PI * 2);
+            pCtx.fill();
+            pCtx.fillStyle = "#f8fafc";
+            pCtx.fillRect(-0.4, -1.4, 0.8, 2.8);
+
+            // Radar Dish
+            pCtx.fillStyle = "#64748b";
+            pCtx.beginPath();
+            pCtx.arc(-2.2, -4.0, 1.4, 0, Math.PI * 2);
+            pCtx.fill();
+          } else if (sat.type === "x_wing") {
+            // ---------------------------------------------------------------------
+            // T-65B X-WING STARFIGHTER (Star Wars) - S-Foils in Attack Formation
+            // ---------------------------------------------------------------------
+            // 1. Tapered Fuselage Hull
+            const xHull = pCtx.createLinearGradient(-7, 0, 9, 0);
+            xHull.addColorStop(0, "#475569");
+            xHull.addColorStop(0.5, "#cbd5e1");
+            xHull.addColorStop(1, "#f8fafc");
+            pCtx.fillStyle = xHull;
+            pCtx.beginPath();
+            pCtx.moveTo(9, 0);
+            pCtx.lineTo(-7, -2.0);
+            pCtx.lineTo(-7, 2.0);
+            pCtx.closePath();
+            pCtx.fill();
+
+            // Red Squadron Stripe Markings
+            pCtx.fillStyle = "#ef4444";
+            pCtx.fillRect(-2.5, -1.4, 3.0, 2.8);
+            pCtx.fillStyle = "#f8fafc";
+            pCtx.fillRect(-1.0, -1.4, 0.8, 2.8);
+
+            // Cockpit Canopy Glass & R2 Astromech Droid Dome
+            pCtx.fillStyle = "#0f172a";
+            pCtx.fillRect(1.5, -0.9, 3.2, 1.8);
+            pCtx.fillStyle = "#38bdf8";
+            pCtx.beginPath();
+            pCtx.arc(-0.8, 0, 0.9, 0, Math.PI * 2);
+            pCtx.fill();
+            if (beaconFlash) {
+              pCtx.fillStyle = "#ef4444";
+              pCtx.beginPath();
+              pCtx.arc(-0.8, -0.3, 0.4, 0, Math.PI * 2);
+              pCtx.fill();
+            }
+
+            // 2. 4 Split S-Foils with Wingtip KX9 Laser Cannons & Fusial Engines
+            const wingPairs = [-1, 1];
+            for (let sign of wingPairs) {
+              // Main Wing Foil
+              pCtx.fillStyle = "#94a3b8";
+              pCtx.beginPath();
+              pCtx.moveTo(1.5, 0);
+              pCtx.lineTo(-4.5, sign * 8.2);
+              pCtx.lineTo(-7.0, sign * 7.6);
+              pCtx.lineTo(-3.5, 0);
+              pCtx.closePath();
+              pCtx.fill();
+
+              // Red Identification Stripe on Wings
+              pCtx.fillStyle = "#ef4444";
+              pCtx.fillRect(-5.8, sign * 5.0, 1.8, sign * 1.5);
+
+              // Long Laser Cannon Barrel & Tip Emitter
+              pCtx.strokeStyle = "#e2e8f0";
+              pCtx.lineWidth = 0.7;
+              pCtx.beginPath();
+              pCtx.moveTo(-8.0, sign * 8.2);
+              pCtx.lineTo(7.5, sign * 8.2);
+              pCtx.stroke();
+
+              // Laser Flash Suppressor Tip
+              pCtx.fillStyle = "#ef4444";
+              pCtx.fillRect(7.0, sign * 8.2 - 0.5, 1.8, 1.0);
+
+              // Incom 4L4 Fusial Thrust Engine Glow
+              const xEngine = pCtx.createRadialGradient(
+                -7.5,
+                sign * 2.4,
+                0.3,
+                -9.0,
+                sign * 2.4,
+                3.0,
+              );
+              xEngine.addColorStop(0, "#ffffff");
+              xEngine.addColorStop(0.3, "#f97316");
+              xEngine.addColorStop(0.7, "#ea580c");
+              xEngine.addColorStop(1, "rgba(234, 88, 12, 0)");
+              pCtx.fillStyle = xEngine;
+              pCtx.beginPath();
+              pCtx.arc(-8.0, sign * 2.4, 2.4, 0, Math.PI * 2);
+              pCtx.fill();
+            }
+          } else if (sat.type === "hail_mary") {
+            // ---------------------------------------------------------------------
+            // THE HAIL MARY (Project Hail Mary) - Astrophage Spin Drive & Cable Centrifuge
+            // ---------------------------------------------------------------------
+            // 1. Relativistic Astrophage Spin Drive Exhaust Cone
+            const astroGrad = pCtx.createLinearGradient(-8, 0, -22, 0);
+            astroGrad.addColorStop(0, "#ffffff");
+            astroGrad.addColorStop(0.2, "rgba(254, 240, 138, 0.95)");
+            astroGrad.addColorStop(0.5, "rgba(249, 115, 22, 0.6)");
+            astroGrad.addColorStop(0.85, "rgba(239, 68, 68, 0.25)");
+            astroGrad.addColorStop(1, "rgba(239, 68, 68, 0)");
+            pCtx.fillStyle = astroGrad;
+            pCtx.beginPath();
+            pCtx.moveTo(-8, -2.0);
+            pCtx.lineTo(-22, -5.5);
+            pCtx.lineTo(-22, 5.5);
+            pCtx.lineTo(-8, 2.0);
+            pCtx.closePath();
+            pCtx.fill();
+
+            // 2. Central Hull Titanium Spine & Heat Radiators
+            const hGrad = pCtx.createLinearGradient(0, -2.2, 0, 2.2);
+            hGrad.addColorStop(0, "#ffffff");
+            hGrad.addColorStop(0.5, "#94a3b8");
+            hGrad.addColorStop(1, "#334155");
+            pCtx.fillStyle = hGrad;
+            pCtx.fillRect(-8, -2.0, 16, 4.0);
+
+            // Black Astrophage Fuel Chamber Rings
+            pCtx.fillStyle = "#0f172a";
+            pCtx.fillRect(-5.5, -0.8, 7.5, 1.6);
+            pCtx.fillStyle = "#f59e0b";
+            pCtx.fillRect(-4.5, -0.5, 5.5, 1.0);
+
+            // 3. Rotating Centrifuge Hab Pods & High-Tensile Cables
+            sat.centrifuge = (sat.centrifuge || 0) + 0.04;
+            const cY = Math.sin(sat.centrifuge) * 6.5;
+            pCtx.strokeStyle = "rgba(255, 255, 255, 0.7)";
+            pCtx.lineWidth = 0.6;
+            pCtx.beginPath();
+            pCtx.moveTo(4, 0);
+            pCtx.lineTo(4, cY);
+            pCtx.moveTo(4, 0);
+            pCtx.lineTo(4, -cY);
+            pCtx.stroke();
+
+            // Centrifuge Habitat Pods
+            pCtx.fillStyle = "#f8fafc";
+            pCtx.beginPath();
+            pCtx.arc(4, cY, 1.5, 0, Math.PI * 2);
+            pCtx.arc(4, -cY, 1.5, 0, Math.PI * 2);
+            pCtx.fill();
+
+            // 4 "Beetle" Science Probes Mounted on Hull
+            pCtx.fillStyle = "#fde047";
+            pCtx.fillRect(1, -2.7, 1.8, 0.9);
+            pCtx.fillRect(1, 1.8, 1.8, 0.9);
+          } else if (sat.type === "blip_a") {
+            // ---------------------------------------------------------------------
+            // THE BLIP-A (Project Hail Mary) - Rocky's 40 Eridani Xenonite Carapace
+            // ---------------------------------------------------------------------
+            // 1. Faceted Xenonite Iridescent Body
+            const xenoGrad = pCtx.createRadialGradient(-1, -1, 0.6, 0, 0, 8.0);
+            xenoGrad.addColorStop(0, "#fef08a");
+            xenoGrad.addColorStop(0.25, "#d97706");
+            xenoGrad.addColorStop(0.65, "#451a03");
+            xenoGrad.addColorStop(1, "#020617");
+            pCtx.fillStyle = xenoGrad;
+
+            pCtx.beginPath();
+            for (let i = 0; i < 6; i++) {
+              const a = (i * Math.PI) / 3;
+              const px = Math.cos(a) * 7.5;
+              const py = Math.sin(a) * 7.5;
+              if (i === 0) pCtx.moveTo(px, py);
+              else pCtx.lineTo(px, py);
+            }
+            pCtx.closePath();
+            pCtx.fill();
+
+            // Golden Crystalline Facet Seams
+            pCtx.strokeStyle = "rgba(250, 204, 21, 0.85)";
+            pCtx.lineWidth = 0.7;
+            pCtx.stroke();
+
+            // Internal Xenonite Geometric Lattice Lines
+            pCtx.strokeStyle = "rgba(254, 240, 138, 0.35)";
+            pCtx.lineWidth = 0.5;
+            for (let i = 0; i < 3; i++) {
+              const a = (i * Math.PI) / 3;
+              pCtx.beginPath();
+              pCtx.moveTo(Math.cos(a) * 7.5, Math.sin(a) * 7.5);
+              pCtx.lineTo(
+                Math.cos(a + Math.PI) * 7.5,
+                Math.sin(a + Math.PI) * 7.5,
+              );
+              pCtx.stroke();
+            }
+
+            // Hot Honey Xenon Plasma Engine Pulse
+            pCtx.fillStyle = "#f59e0b";
+            pCtx.shadowColor = "#fbbf24";
+            pCtx.shadowBlur = 8;
+            pCtx.beginPath();
+            pCtx.arc(0, 0, 2.4, 0, Math.PI * 2);
+            pCtx.fill();
+            pCtx.shadowBlur = 0;
+          } else if (sat.type === "hermes") {
+            // ---------------------------------------------------------------------
+            // THE HERMES (The Martian) - Ion-Propelled Interplanetary Spacecraft
+            // ---------------------------------------------------------------------
+            // 1. Blue VASIMR Ion Propulsion Plume
+            const vGrad = pCtx.createLinearGradient(-10, 0, -20, 0);
+            vGrad.addColorStop(0, "#ffffff");
+            vGrad.addColorStop(0.2, "rgba(56, 189, 248, 0.95)");
+            vGrad.addColorStop(0.6, "rgba(14, 165, 233, 0.45)");
+            vGrad.addColorStop(1, "rgba(14, 165, 233, 0)");
+            pCtx.fillStyle = vGrad;
+            pCtx.beginPath();
+            pCtx.ellipse(-15, 0, 6, 2.4, 0, 0, Math.PI * 2);
+            pCtx.fill();
+
+            // 2. Central Truss Spine & Solar Wings
+            pCtx.strokeStyle = "#94a3b8";
+            pCtx.lineWidth = 1.2;
+            pCtx.beginPath();
+            pCtx.moveTo(-11, 0);
+            pCtx.lineTo(11, 0);
+            pCtx.stroke();
+
+            // Solar Array Wings
+            pCtx.fillStyle = "#0369a1";
+            pCtx.fillRect(-7, -7.2, 5.0, 3.4);
+            pCtx.fillRect(-7, 3.8, 5.0, 3.4);
+            pCtx.strokeStyle = "rgba(250, 204, 21, 0.6)";
+            pCtx.lineWidth = 0.4;
+            pCtx.strokeRect(-7, -7.2, 5.0, 3.4);
+            pCtx.strokeRect(-7, 3.8, 5.0, 3.4);
+
+            // 3. Rotating Artificial Gravity Habitat Ring
+            sat.gravityRing = (sat.gravityRing || 0) + 0.03;
+            const ringY = Math.sin(sat.gravityRing) * 8.0;
+            pCtx.strokeStyle = "rgba(255, 255, 255, 0.7)";
+            pCtx.lineWidth = 0.8;
+            pCtx.beginPath();
+            pCtx.moveTo(0, -ringY);
+            pCtx.lineTo(0, ringY);
+            pCtx.stroke();
+
+            // Habitat Pod Modules with Lit Viewports
+            pCtx.fillStyle = "#f8fafc";
+            pCtx.fillRect(-1.6, -ringY - 1.3, 3.2, 2.6);
+            pCtx.fillRect(-1.6, ringY - 1.3, 3.2, 2.6);
+            pCtx.fillStyle = "#fef08a";
+            pCtx.fillRect(-0.8, -ringY - 0.6, 1.6, 1.2);
+            pCtx.fillRect(-0.8, ringY - 0.6, 1.6, 1.2);
+
+            // Forward Command Module & MDV Collar
+            pCtx.fillStyle = "#cbd5e1";
+            pCtx.beginPath();
+            pCtx.moveTo(8, -2.0);
+            pCtx.lineTo(12, 0);
+            pCtx.lineTo(8, 2.0);
+            pCtx.closePath();
+            pCtx.fill();
+          } else if (sat.type === "enterprise") {
+            // ---------------------------------------------------------------------
+            // USS ENTERPRISE NCC-1701 (Star Trek) - Saucer, Deflector & Warp Nacelles
+            // ---------------------------------------------------------------------
+            // 1. Primary Saucer Section with Concentric Grids & Bridge Dome
+            const sGrad = pCtx.createRadialGradient(5, 0, 1.0, 5, 0, 6.8);
+            sGrad.addColorStop(0, "#ffffff");
+            sGrad.addColorStop(0.5, "#e2e8f0");
+            sGrad.addColorStop(0.85, "#cbd5e1");
+            sGrad.addColorStop(1, "#64748b");
+            pCtx.fillStyle = sGrad;
+            pCtx.beginPath();
+            pCtx.ellipse(5, 0, 6.5, 5.5, 0, 0, Math.PI * 2);
+            pCtx.fill();
+
+            // Bridge Dome & Impulse Engine Glow
+            pCtx.fillStyle = "#f8fafc";
+            pCtx.beginPath();
+            pCtx.arc(5, 0, 1.3, 0, Math.PI * 2);
+            pCtx.fill();
+            pCtx.fillStyle = "#ef4444";
+            pCtx.fillRect(-1.2, -0.6, 0.8, 1.2);
+
+            // 2. Engineering Hull & Swept Dorsal Neck
+            pCtx.fillStyle = "#94a3b8";
+            pCtx.fillRect(-3.5, -1.3, 7.5, 2.6);
+
+            // Navigational Deflector Dish (Glowing Amber/Copper Core)
+            pCtx.fillStyle = "#f59e0b";
+            pCtx.shadowColor = "#fbbf24";
+            pCtx.shadowBlur = 6;
+            pCtx.beginPath();
+            pCtx.arc(4.2, 0, 1.2, 0, Math.PI * 2);
+            pCtx.fill();
+            pCtx.shadowBlur = 0;
+
+            // 3. Twin Warp Nacelles with Bussard Ramscoops & Blue Plasma Grilles
+            const nacelleY = [-5.2, 5.2];
+            for (let ny of nacelleY) {
+              // Pylon Strut
+              pCtx.strokeStyle = "#cbd5e1";
+              pCtx.lineWidth = 0.8;
+              pCtx.beginPath();
+              pCtx.moveTo(-2, 0);
+              pCtx.lineTo(-4, ny * 0.7);
+              pCtx.lineTo(-4, ny);
+              pCtx.stroke();
+
+              // Nacelle Cylindrical Casing
+              pCtx.fillStyle = "#475569";
+              pCtx.fillRect(-8.5, ny - 1.0, 10.5, 2.0);
+
+              // Red Glowing Bussard Ramscoop at Front
+              pCtx.fillStyle = "#ef4444";
+              pCtx.shadowColor = "#f87171";
+              pCtx.shadowBlur = 6;
+              pCtx.beginPath();
+              pCtx.arc(2.2, ny, 1.0, 0, Math.PI * 2);
+              pCtx.fill();
+              pCtx.shadowBlur = 0;
+
+              // Electric Blue Warp Field Plasma Grille
+              pCtx.fillStyle = "#38bdf8";
+              pCtx.shadowColor = "#0ea5e9";
+              pCtx.shadowBlur = 4;
+              pCtx.fillRect(-6.5, ny - 0.5, 6.5, 1.0);
+              pCtx.shadowBlur = 0;
+            }
+          } else if (sat.type === "rocinante") {
+            // ---------------------------------------------------------------------
+            // THE ROCINANTE (The Expanse) - Corvette Frigate & Epstein Fusion Drive
+            // ---------------------------------------------------------------------
+            // 1. Blinding Epstein Fusion Drive Plume & Shock Diamonds
+            const epstein = pCtx.createLinearGradient(-7, 0, -20, 0);
+            epstein.addColorStop(0, "#ffffff");
+            epstein.addColorStop(0.18, "rgba(186, 230, 253, 0.95)");
+            epstein.addColorStop(0.55, "rgba(56, 189, 248, 0.45)");
+            epstein.addColorStop(1, "rgba(14, 165, 233, 0)");
+            pCtx.fillStyle = epstein;
+            pCtx.beginPath();
+            pCtx.moveTo(-7, -1.8);
+            pCtx.lineTo(-20, -4.8);
+            pCtx.lineTo(-20, 4.8);
+            pCtx.lineTo(-7, 1.8);
+            pCtx.closePath();
+            pCtx.fill();
+
+            // 2. Angular MCRN Matte Gunmetal Corvette Hull
+            const rociGrad = pCtx.createLinearGradient(0, -3.2, 0, 3.2);
+            rociGrad.addColorStop(0, "#64748b");
+            rociGrad.addColorStop(0.5, "#334155");
+            rociGrad.addColorStop(1, "#0f172a");
+            pCtx.fillStyle = rociGrad;
+            pCtx.beginPath();
+            pCtx.moveTo(8.5, 0);
+            pCtx.lineTo(3.2, -3.0);
+            pCtx.lineTo(-7.5, -2.4);
+            pCtx.lineTo(-7.5, 2.4);
+            pCtx.lineTo(3.2, 3.0);
+            pCtx.closePath();
+            pCtx.fill();
+
+            // Hull Stealth Armor Seam Lines
+            pCtx.strokeStyle = "rgba(255, 255, 255, 0.35)";
+            pCtx.lineWidth = 0.5;
+            pCtx.stroke();
+
+            // MCRN Martian Orange Hull Striping
+            pCtx.fillStyle = "#ea580c";
+            pCtx.fillRect(1.0, -3.4, 1.4, 0.9);
+            pCtx.fillRect(1.0, 2.5, 1.4, 0.9);
+
+            // Retracted PDC Turret Mounts
+            pCtx.fillStyle = "#f8fafc";
+            pCtx.fillRect(-2, -3.0, 1.0, 0.6);
+            pCtx.fillRect(-2, 2.4, 1.0, 0.6);
+          } else if (sat.type === "astronaut_mmu") {
+            // ---------------------------------------------------------------------
+            // ASTRONAUT EVA WITH MMU (Gravity) - Spacesuit, Gold Visor & Nitrogen Thrusters
+            // ---------------------------------------------------------------------
+            sat.angle += sat.rotSpeed || 0.01;
+
+            // Manned Maneuvering Unit (MMU) Backpack
+            pCtx.fillStyle = "#475569";
+            pCtx.fillRect(-3.4, -3.8, 3.4, 7.6);
+
+            // Cold-gas Nitrogen Thruster Puff
+            if (beaconFlash) {
+              pCtx.fillStyle = "rgba(255, 255, 255, 0.85)";
+              pCtx.beginPath();
+              pCtx.arc(-4.8, -3.8, 1.4, 0, Math.PI * 2);
+              pCtx.arc(-4.8, 3.8, 1.4, 0, Math.PI * 2);
+              pCtx.fill();
+            }
+
+            // Pressurized Spacesuit Torso & Legs
+            pCtx.fillStyle = "#f8fafc";
+            pCtx.beginPath();
+            pCtx.arc(0, 0, 2.8, 0, Math.PI * 2);
+            pCtx.fill();
+
+            pCtx.fillRect(-1.1, 2.4, 1.3, 3.4);
+            pCtx.fillRect(0.7, 2.4, 1.3, 3.4);
+
+            // Helmet with Ultra-Reflective Gold Vapor Visor
+            pCtx.fillStyle = "#f1f5f9";
+            pCtx.beginPath();
+            pCtx.arc(0, -3.0, 1.9, 0, Math.PI * 2);
+            pCtx.fill();
+
+            pCtx.fillStyle = "#f59e0b";
+            pCtx.shadowColor = "#fbbf24";
+            pCtx.shadowBlur = 5;
+            pCtx.beginPath();
+            pCtx.ellipse(0.4, -3.0, 1.2, 0.95, 0, 0, Math.PI * 2);
+            pCtx.fill();
+            pCtx.shadowBlur = 0;
+          } else if (sat.type === "walle_eva") {
+            // ---------------------------------------------------------------------
+            // WALL-E (WALL-E) - Space EVA with Fire Extinguisher CO2 Propulsion
+            // ---------------------------------------------------------------------
+            sat.angle += sat.rotSpeed || 0.012;
+
+            // 1. Billowing White CO2 Extinguisher Cloud Trail (Dynamic Multi-Stage Vapour)
+            const co2Grad = pCtx.createRadialGradient(-7, -4, 0.5, -13, -8, 7);
+            co2Grad.addColorStop(0, "rgba(255, 255, 255, 0.95)");
+            co2Grad.addColorStop(0.35, "rgba(241, 245, 249, 0.6)");
+            co2Grad.addColorStop(0.75, "rgba(203, 213, 225, 0.2)");
+            co2Grad.addColorStop(1, "rgba(255, 255, 255, 0)");
+            pCtx.fillStyle = co2Grad;
+            pCtx.beginPath();
+            pCtx.arc(-11, -7, 6.0, 0, Math.PI * 2);
+            pCtx.fill();
+
+            // 2. Red Fire Extinguisher Tank with Discharge Nozzle
+            pCtx.fillStyle = "#ef4444";
+            pCtx.fillRect(-6.5, -4.8, 3.4, 2.2);
+            pCtx.fillStyle = "#94a3b8";
+            pCtx.fillRect(-7.8, -4.2, 1.3, 1.0);
+
+            // 3. Compact Weathered Yellow Cube Chassis
+            const wBody = pCtx.createLinearGradient(-3.2, -3, 3.2, 3);
+            wBody.addColorStop(0, "#fde047");
+            wBody.addColorStop(0.4, "#eab308");
+            wBody.addColorStop(1, "#854d0e");
+            pCtx.fillStyle = wBody;
+            pCtx.fillRect(-3.2, -2.6, 6.4, 5.2);
+
+            // Solar Battery Charge Indicator Bar
+            pCtx.fillStyle = "#22c55e";
+            pCtx.shadowColor = "#4ade80";
+            pCtx.shadowBlur = 3;
+            pCtx.fillRect(-2.2, -0.2, 4.4, 0.8);
+            pCtx.shadowBlur = 0;
+
+            // Triangular Tank Treads on Left and Right
+            pCtx.fillStyle = "#334155";
+            pCtx.fillRect(-3.8, -3.4, 7.6, 1.1);
+            pCtx.fillRect(-3.8, 2.3, 7.6, 1.1);
+
+            // 4. Articulated Neck & Expressive Binocular Camera Eyes
+            pCtx.strokeStyle = "#94a3b8";
+            pCtx.lineWidth = 0.9;
+            pCtx.beginPath();
+            pCtx.moveTo(0, -2.6);
+            pCtx.lineTo(0, -4.4);
+            pCtx.stroke();
+
+            // Binocular Lenses with Glass Reflections
+            pCtx.fillStyle = "#cbd5e1";
+            pCtx.beginPath();
+            pCtx.arc(-1.7, -5.0, 1.5, 0, Math.PI * 2);
+            pCtx.arc(1.7, -5.0, 1.5, 0, Math.PI * 2);
+            pCtx.fill();
+
+            pCtx.fillStyle = "#0284c7";
+            pCtx.beginPath();
+            pCtx.arc(-1.7, -5.0, 0.8, 0, Math.PI * 2);
+            pCtx.arc(1.7, -5.0, 0.8, 0, Math.PI * 2);
+            pCtx.fill();
+          } else if (sat.type === "eve_probe") {
+            // ---------------------------------------------------------------------
+            // EVE (WALL-E) - Extraterrestrial Vegetation Evaluator Floating Egg
+            // ---------------------------------------------------------------------
+            sat.angle += sat.rotSpeed || 0.008;
+
+            // 1. Pristine Glossy White Aerodynamic Egg Body
+            const eGrad = pCtx.createRadialGradient(-0.8, -1.2, 0.5, 0, 0, 5.8);
+            eGrad.addColorStop(0, "#ffffff");
+            eGrad.addColorStop(0.5, "#f8fafc");
+            eGrad.addColorStop(1, "#cbd5e1");
+            pCtx.fillStyle = eGrad;
+            pCtx.beginPath();
+            pCtx.ellipse(0, 1.2, 3.6, 5.2, 0, 0, Math.PI * 2);
+            pCtx.fill();
+
+            // Detached Floating Magnetic Hover Arms
+            pCtx.fillStyle = "#f8fafc";
+            pCtx.beginPath();
+            pCtx.ellipse(-4.4, 1.5, 1.0, 3.4, -0.2, 0, Math.PI * 2);
+            pCtx.ellipse(4.4, 1.5, 1.0, 3.4, 0.2, 0, Math.PI * 2);
+            pCtx.fill();
+
+            // 2. Glossy Obsidian Visor Face Head
+            pCtx.fillStyle = "#0f172a";
+            pCtx.beginPath();
+            pCtx.ellipse(0, -3.0, 3.0, 2.3, 0, 0, Math.PI * 2);
+            pCtx.fill();
+
+            // Digital Cyan LED Eyes
+            pCtx.fillStyle = "#38bdf8";
+            pCtx.shadowColor = "#0ea5e9";
+            pCtx.shadowBlur = 7;
+            pCtx.beginPath();
+            pCtx.ellipse(-1.3, -3.0, 0.85, 0.48, -0.15, 0, Math.PI * 2);
+            pCtx.ellipse(1.3, -3.0, 0.85, 0.48, 0.15, 0, Math.PI * 2);
+            pCtx.fill();
+            pCtx.shadowBlur = 0;
+          } else if (sat.type === "axiom_cruiser") {
+            // ---------------------------------------------------------------------
+            // THE AXIOM (WALL-E) - Buy n Large Interstellar Starliner Flagship
+            // ---------------------------------------------------------------------
+            // 1. Wide Blue Ion Propulsion Burn Strip
+            const aIon = pCtx.createLinearGradient(-10, 0, -22, 0);
+            aIon.addColorStop(0, "rgba(56, 189, 248, 0.95)");
+            aIon.addColorStop(0.5, "rgba(14, 165, 233, 0.45)");
+            aIon.addColorStop(1, "rgba(14, 165, 233, 0)");
+            pCtx.fillStyle = aIon;
+            pCtx.beginPath();
+            pCtx.ellipse(-15, 0, 7.5, 3.4, 0, 0, Math.PI * 2);
+            pCtx.fill();
+
+            // 2. Sweeping Multi-Deck Luxury Hull (Pristine White & Champagne Trim)
+            const axGrad = pCtx.createLinearGradient(0, -4.5, 0, 4.5);
+            axGrad.addColorStop(0, "#ffffff");
+            axGrad.addColorStop(0.4, "#f1f5f9");
+            axGrad.addColorStop(0.8, "#cbd5e1");
+            axGrad.addColorStop(1, "#64748b");
+            pCtx.fillStyle = axGrad;
+
+            pCtx.beginPath();
+            pCtx.moveTo(15, 0);
+            pCtx.lineTo(6.5, -4.8);
+            pCtx.lineTo(-11, -4.0);
+            pCtx.lineTo(-11, 4.0);
+            pCtx.lineTo(6.5, 4.8);
+            pCtx.closePath();
+            pCtx.fill();
+
+            // Gold Luxury Accent Trim Lines
+            pCtx.strokeStyle = "rgba(250, 204, 21, 0.85)";
+            pCtx.lineWidth = 0.7;
+            pCtx.stroke();
+
+            // 3. Central Observation Dome & BnL Command Spire (Lido Deck)
+            pCtx.fillStyle = "#0284c7";
+            pCtx.beginPath();
+            pCtx.ellipse(2, 0, 5.8, 2.4, 0, 0, Math.PI * 2);
+            pCtx.fill();
+
+            pCtx.fillStyle = "#f8fafc";
+            pCtx.fillRect(4.5, -1.3, 3.8, 2.6);
+
+            // Top Beacon Strobe
+            if (beaconFlash) {
+              pCtx.fillStyle = "#fbbf24";
+              pCtx.shadowColor = "#facc15";
+              pCtx.shadowBlur = 7;
+              pCtx.beginPath();
+              pCtx.arc(15, 0, 1.4, 0, Math.PI * 2);
+              pCtx.fill();
+              pCtx.shadowBlur = 0;
+            }
+          } else if (sat.type === "iss") {
+            // ---------------------------------------------------------------------
+            // INTERNATIONAL SPACE STATION (ISS) - Micro-Scale Museum Model
+            // ---------------------------------------------------------------------
+            // Integrated Truss Structure (ITS)
+            const trussGrad = pCtx.createLinearGradient(0, -2.0, 0, 2.0);
+            trussGrad.addColorStop(0, "#cbd5e1");
+            trussGrad.addColorStop(0.35, "#64748b");
+            trussGrad.addColorStop(1, "#1e293b");
+            pCtx.fillStyle = trussGrad;
+            pCtx.fillRect(-18, -1.3, 36, 2.6);
+
+            pCtx.strokeStyle = "rgba(255, 255, 255, 0.45)";
+            pCtx.lineWidth = 0.5;
+            for (let tx = -16; tx <= 16; tx += 4) {
+              pCtx.beginPath();
+              pCtx.moveTo(tx, -1.3);
+              pCtx.lineTo(tx, 1.3);
+              pCtx.stroke();
+            }
+
+            // 4 Massive Solar Array Wings (Photovoltaic Blankets)
+            const wingPairs = [
+              { x: -17, y: -14, w: 6.5, h: 11 },
+              { x: -17, y: 3, w: 6.5, h: 11 },
+              { x: 10.5, y: -14, w: 6.5, h: 11 },
+              { x: 10.5, y: 3, w: 6.5, h: 11 },
+            ];
+
+            for (let wp of wingPairs) {
+              const sGrad = pCtx.createLinearGradient(
+                wp.x,
+                wp.y,
+                wp.x + wp.w,
+                wp.y + wp.h,
+              );
+              sGrad.addColorStop(0, "#020b18");
+              sGrad.addColorStop(0.4, "#034078");
+              sGrad.addColorStop(0.8, "#001e3d");
+              sGrad.addColorStop(1, "#0a2540");
+              pCtx.fillStyle = sGrad;
+              pCtx.fillRect(wp.x, wp.y, wp.w, wp.h);
+
+              pCtx.strokeStyle = "rgba(245, 158, 11, 0.65)";
+              pCtx.lineWidth = 0.5;
+              pCtx.strokeRect(wp.x, wp.y, wp.w, wp.h);
+
+              pCtx.fillStyle = "#94a3b8";
+              pCtx.fillRect(wp.x + wp.w * 0.48, wp.y, 0.7, wp.h);
+
+              // Solar Cell Gridlines
+              pCtx.strokeStyle = "rgba(255, 255, 255, 0.25)";
+              pCtx.beginPath();
+              pCtx.moveTo(wp.x, wp.y + wp.h * 0.33);
+              pCtx.lineTo(wp.x + wp.w, wp.y + wp.h * 0.33);
+              pCtx.moveTo(wp.x, wp.y + wp.h * 0.66);
+              pCtx.lineTo(wp.x + wp.w, wp.y + wp.h * 0.66);
+              pCtx.stroke();
+            }
+
+            // Radiator Panels
+            pCtx.fillStyle = "#f8fafc";
+            pCtx.fillRect(-5.0, -9.5, 2.6, 7.5);
+            pCtx.fillRect(-5.0, 2.0, 2.6, 7.5);
+
+            // Pressurized Module Cluster (Destiny, Columbus, Kibo, Zvezda, Zarya)
+            const modGrad = pCtx.createLinearGradient(-4.5, 0, 4.5, 0);
+            modGrad.addColorStop(0, "#ffffff");
+            modGrad.addColorStop(0.5, "#cbd5e1");
+            modGrad.addColorStop(0.9, "#475569");
+            modGrad.addColorStop(1, "#1e293b");
+            pCtx.fillStyle = modGrad;
+            pCtx.fillRect(-5.0, -3.8, 10, 7.6);
+
+            // Navigation Safety Strobes (Port Red / Starboard Green)
+            if (beaconFlash) {
+              pCtx.fillStyle = "#22c55e";
+              pCtx.beginPath();
+              pCtx.arc(18, 0, 1.5, 0, Math.PI * 2);
+              pCtx.fill();
+              pCtx.fillStyle = "#ef4444";
+              pCtx.beginPath();
+              pCtx.arc(-18, 0, 1.5, 0, Math.PI * 2);
+              pCtx.fill();
+            }
+          } else if (sat.type === "jwst") {
+            // ---------------------------------------------------------------------
+            // JAMES WEBB SPACE TELESCOPE (JWST) - 18-Hex Gold Mirrors & 5 Sunshields
+            // ---------------------------------------------------------------------
+            // 5-Layer Kapton Sunshield Membrane
+            const shieldGrad = pCtx.createLinearGradient(-11, -9, 11, 9);
+            shieldGrad.addColorStop(0, "rgba(241, 245, 249, 0.95)");
+            shieldGrad.addColorStop(0.35, "rgba(203, 213, 225, 0.9)");
+            shieldGrad.addColorStop(0.7, "rgba(251, 207, 232, 0.65)");
+            shieldGrad.addColorStop(1, "rgba(148, 163, 184, 0.85)");
+
+            pCtx.fillStyle = shieldGrad;
+            pCtx.beginPath();
+            pCtx.moveTo(0, -11);
+            pCtx.lineTo(10.5, -2.8);
+            pCtx.lineTo(7.5, 10);
+            pCtx.lineTo(-7.5, 10);
+            pCtx.lineTo(-10.5, -2.8);
+            pCtx.closePath();
+            pCtx.fill();
+
+            pCtx.strokeStyle = "rgba(255, 255, 255, 0.5)";
+            pCtx.lineWidth = 0.5;
+            pCtx.stroke();
+
+            // 18-Segment Gold Primary Mirror Array
+            const goldGrad = pCtx.createRadialGradient(
+              -1,
+              -1.8,
+              0.5,
+              -1,
+              -1.8,
+              4.8,
+            );
+            goldGrad.addColorStop(0, "#ffffff");
+            goldGrad.addColorStop(0.2, "#fef08a");
+            goldGrad.addColorStop(0.65, "#facc15");
+            goldGrad.addColorStop(1, "#b45309");
+
+            pCtx.fillStyle = goldGrad;
+            pCtx.shadowColor = "rgba(250, 204, 21, 0.95)";
+            pCtx.shadowBlur = 9;
+            pCtx.beginPath();
+            pCtx.arc(-1, -1.8, 4.2, 0, Math.PI * 2);
+            pCtx.fill();
+            pCtx.shadowBlur = 0;
+
+            // Secondary Mirror Tripod Boom
+            pCtx.strokeStyle = "rgba(255, 255, 255, 0.7)";
+            pCtx.lineWidth = 0.6;
+            pCtx.beginPath();
+            pCtx.moveTo(-1, -1.8);
+            pCtx.lineTo(3.5, -1.8);
+            pCtx.stroke();
+
+            // Spacecraft Bus on Sunward Side
+            pCtx.fillStyle = "#1e293b";
+            pCtx.fillRect(-3.2, 5.0, 6.4, 3.2);
+          } else {
+            // ---------------------------------------------------------------------
+            // VOYAGER DEEP-SPACE PROBE - 3.7m Cassegrain Dish & Magnetometer Lattice
+            // ---------------------------------------------------------------------
+            // 3.7-meter Parabolic High-Gain Dish
+            const dishGrad = pCtx.createRadialGradient(0, 0, 0.5, 0, 0, 5.2);
+            dishGrad.addColorStop(0, "#ffffff");
+            dishGrad.addColorStop(0.3, "#fef08a");
+            dishGrad.addColorStop(0.7, "#eab308");
+            dishGrad.addColorStop(1, "#78350f");
+
+            pCtx.fillStyle = dishGrad;
+            pCtx.shadowColor = "rgba(250, 204, 21, 0.75)";
+            pCtx.shadowBlur = 7;
+            pCtx.beginPath();
+            pCtx.arc(0, 0, 5.2, 0, Math.PI * 2);
+            pCtx.fill();
+            pCtx.shadowBlur = 0;
+
+            // 13-meter Magnetometer Boom Mast
+            pCtx.strokeStyle = "rgba(203, 213, 225, 0.9)";
+            pCtx.lineWidth = 0.8;
+            pCtx.beginPath();
+            pCtx.moveTo(0, 0);
+            pCtx.lineTo(-15, -6.5);
+            pCtx.stroke();
+
+            // 3 RTG Nuclear Power Modules with Thermal Glow
+            pCtx.fillStyle = "#334155";
+            pCtx.fillRect(-9, 3.2, 4.5, 2.8);
+            pCtx.fillStyle = "#ea580c";
+            pCtx.fillRect(-8.5, 3.6, 3.5, 2.0);
+
+            // Golden Record Cover on Bus Compartment
+            pCtx.fillStyle = "#fde047";
+            pCtx.shadowColor = "#facc15";
+            pCtx.shadowBlur = 5;
+            pCtx.beginPath();
+            pCtx.arc(-2.2, 1.6, 1.3, 0, Math.PI * 2);
+            pCtx.fill();
+            pCtx.shadowBlur = 0;
+          }
+
+          // Starlight Specular Glint on Spacecraft Photovoltaic Cells / Gold Foils
+          const glintPhase = Math.sin(now * 0.003 + sat.angle * 4);
+          if (glintPhase > 0.94) {
+            const glintPower = (glintPhase - 0.94) / 0.06;
+            pCtx.save();
+            pCtx.fillStyle = "#ffffff";
+            pCtx.shadowColor = "#ffffff";
+            pCtx.shadowBlur = 8 * glintPower;
+            pCtx.beginPath();
+            pCtx.arc(
+              sat.type === "iss" ? 10 : sat.type === "jwst" ? -1 : 0,
+              0,
+              1.2 * glintPower,
+              0,
+              Math.PI * 2,
+            );
+            pCtx.fill();
+            pCtx.strokeStyle = `rgba(255, 255, 255, ${glintPower * 0.8})`;
+            pCtx.lineWidth = 0.6;
+            pCtx.beginPath();
+            pCtx.moveTo(-3 * glintPower, 0);
+            pCtx.lineTo(3 * glintPower, 0);
+            pCtx.moveTo(0, -3 * glintPower);
+            pCtx.lineTo(0, 3 * glintPower);
+            pCtx.stroke();
+            pCtx.restore();
+          }
+
+          pCtx.restore();
+        }
+
+        // =========================================================================
+        // 2c. PHOTOREALISTIC CRAGGY ASTEROIDS WITH 3D TERMINATOR & MICRO-CRATERS
+        // =========================================================================
+        for (let ast of wanderingAsteroids) {
+          ast.x += ast.vx;
+          ast.y += ast.vy;
+          ast.rotation += ast.rotSpeed;
+
+          // Obstacle Rectangle Collision & Deflection (Small tiles & Big card)
+          resolveObstacleBounce(ast, ast.radius + 1.2, obstacles, {
+            spinChange: true,
+            spawnSpark: true,
+            sparkColor: "#94a3b8",
+          });
+
+          if (ast.x < -30) ast.x = w + 30;
+          if (ast.x > w + 30) ast.x = -30;
+          if (ast.y < -30) ast.y = h + 30;
+          if (ast.y > h + 30) ast.y = -30;
+
+          pCtx.save();
+          pCtx.translate(ast.x, ast.y);
+          pCtx.rotate(ast.rotation);
+
+          // 3D Directional Lighting with Sharp Starlight Shadow Terminator
+          const astGrad = pCtx.createRadialGradient(
+            -ast.radius * 0.4,
+            -ast.radius * 0.4,
+            ast.radius * 0.1,
+            0,
+            0,
+            ast.radius * 1.15,
+          );
+          astGrad.addColorStop(0, "#cbd5e1"); // Sunlit regolith ridge
+          astGrad.addColorStop(0.35, "#64748b"); // Basalt rock mid-tone
+          astGrad.addColorStop(0.7, "#1e293b"); // Deep shadow terminator
+          astGrad.addColorStop(1, "#050811"); // Cosmic vacuum umbra
+
+          pCtx.fillStyle = astGrad;
+          pCtx.beginPath();
+          if (ast.points && ast.points.length > 0) {
+            pCtx.moveTo(ast.points[0].x, ast.points[0].y);
+            for (let i = 1; i < ast.points.length; i++) {
+              pCtx.lineTo(ast.points[i].x, ast.points[i].y);
+            }
+          }
+          pCtx.closePath();
+          pCtx.fill();
+
+          // High-Resolution Impact Micro-Craters (Illuminated Rims & Central Shadows)
+          pCtx.fillStyle = "#090d16";
+          pCtx.beginPath();
+          pCtx.arc(
+            -ast.radius * 0.25,
+            -ast.radius * 0.2,
+            ast.radius * 0.26,
+            0,
+            Math.PI * 2,
+          );
+          pCtx.fill();
+
+          pCtx.strokeStyle = "rgba(241, 245, 249, 0.7)";
+          pCtx.lineWidth = 0.5;
+          pCtx.beginPath();
+          pCtx.arc(
+            -ast.radius * 0.25,
+            -ast.radius * 0.2,
+            ast.radius * 0.26,
+            Math.PI * 0.8,
+            Math.PI * 1.8,
+          );
+          pCtx.stroke();
+
+          // Secondary Micro Pit
+          pCtx.fillStyle = "#090d16";
+          pCtx.beginPath();
+          pCtx.arc(
+            ast.radius * 0.2,
+            ast.radius * 0.15,
+            ast.radius * 0.18,
+            0,
+            Math.PI * 2,
+          );
+          pCtx.fill();
+
+          pCtx.restore();
+        }
+
+        // =========================================================================
+        // 2d. PHOTOREALISTIC DEEP-SPACE COMETS (NEOWISE Fluorescent Gas Coma & Dual Tails)
+        // =========================================================================
+        for (let comet of cosmicComets) {
+          comet.x += comet.vx;
+          comet.y += comet.vy;
+
+          // Obstacle Rectangle Collision & Deflection
+          resolveObstacleBounce(comet, 9, obstacles, {
+            spawnSpark: true,
+            sparkColor:
+              comet.col === "rose"
+                ? "#f472b6"
+                : comet.col === "gold"
+                  ? "#fde047"
+                  : "#38bdf8",
+          });
+
+          if (comet.x < -90) comet.x = w + 90;
+          if (comet.x > w + 90) comet.x = -90;
+          if (comet.y < -90) comet.y = h + 90;
+          if (comet.y > h + 90) comet.y = -90;
+
+          const tailAngle = Math.atan2(comet.vy, comet.vx) + Math.PI;
+
+          // 1. Broad Hyperbolic Golden Dust Tail (Type II - Radiation Pressure Drift)
+          const dustAngle = tailAngle + 0.16;
+          const dx = comet.x + Math.cos(dustAngle) * (comet.tailLen * 0.9);
+          const dy = comet.y + Math.sin(dustAngle) * (comet.tailLen * 0.9);
+          const dGrad = pCtx.createLinearGradient(comet.x, comet.y, dx, dy);
+          dGrad.addColorStop(0, "rgba(254, 240, 138, 0.55)");
+          dGrad.addColorStop(0.25, "rgba(251, 191, 36, 0.25)");
+          dGrad.addColorStop(0.7, "rgba(245, 158, 11, 0.08)");
+          dGrad.addColorStop(1, "rgba(245, 158, 11, 0)");
+
+          pCtx.beginPath();
+          pCtx.moveTo(comet.x, comet.y);
+          pCtx.lineTo(dx + 8, dy - 5);
+          pCtx.lineTo(dx - 8, dy + 5);
+          pCtx.closePath();
+          pCtx.fillStyle = dGrad;
+          pCtx.fill();
+
+          // 2. Filamentary Electric Blue/Cyan Ion Gas Tail Streamers (Type I - Solar Wind)
+          const ix = comet.x + Math.cos(tailAngle) * comet.tailLen;
+          const iy = comet.y + Math.sin(tailAngle) * comet.tailLen;
+          const iGrad = pCtx.createLinearGradient(comet.x, comet.y, ix, iy);
+          iGrad.addColorStop(0, "rgba(224, 242, 254, 0.95)");
+          iGrad.addColorStop(0.15, "rgba(56, 189, 248, 0.85)");
+          iGrad.addColorStop(0.5, "rgba(14, 165, 233, 0.3)");
+          iGrad.addColorStop(1, "rgba(14, 165, 233, 0)");
+
+          pCtx.beginPath();
+          pCtx.moveTo(comet.x, comet.y);
+          pCtx.lineTo(ix, iy);
+          pCtx.strokeStyle = iGrad;
+          pCtx.lineWidth = 2.2;
+          pCtx.stroke();
+
+          // 3. Volumetric C2 Diatomic Carbon Fluorescent Gas Coma (Gaussian Radial Falloff)
+          const comaGrad = pCtx.createRadialGradient(
+            comet.x,
+            comet.y,
+            0,
+            comet.x,
+            comet.y,
+            9.0,
+          );
+          comaGrad.addColorStop(0, "#ffffff");
+          comaGrad.addColorStop(0.25, "rgba(224, 242, 254, 0.92)");
+          comaGrad.addColorStop(0.55, "rgba(56, 189, 248, 0.38)");
+          comaGrad.addColorStop(1, "rgba(56, 189, 248, 0)");
+
+          pCtx.fillStyle = comaGrad;
+          pCtx.beginPath();
+          pCtx.arc(comet.x, comet.y, 9.0, 0, Math.PI * 2);
+          pCtx.fill();
+
+          // 4. Active Nucleus Outgassing Jets (Asymmetric Sublimation Plumes)
+          const jetAngle = tailAngle + Math.sin(now * 0.005 + comet.x) * 0.5;
+          pCtx.save();
+          pCtx.strokeStyle = "rgba(255, 255, 255, 0.85)";
+          pCtx.lineWidth = 0.8;
+          pCtx.beginPath();
+          pCtx.moveTo(comet.x, comet.y);
+          pCtx.lineTo(
+            comet.x + Math.cos(jetAngle + 0.3) * 6.5,
+            comet.y + Math.sin(jetAngle + 0.3) * 6.5,
+          );
+          pCtx.moveTo(comet.x, comet.y);
+          pCtx.lineTo(
+            comet.x + Math.cos(jetAngle - 0.3) * 5.5,
+            comet.y + Math.sin(jetAngle - 0.3) * 5.5,
+          );
+          pCtx.stroke();
+          pCtx.restore();
+        }
+
+        // =========================================================================
+        // 2e. REVOLVING BINARY STAR SYSTEMS (Photosphere Flare & Magnetic Coronal Bridges)
+        // =========================================================================
+        for (let bs of binaryStarSystems) {
+          bs.angle += bs.speed;
+          const s1x = bs.x + Math.cos(bs.angle) * bs.dist;
+          const s1y = bs.y + Math.sin(bs.angle) * bs.dist * 0.8;
+          const s2x = bs.x + Math.cos(bs.angle + Math.PI) * bs.dist;
+          const s2y = bs.y + Math.sin(bs.angle + Math.PI) * bs.dist * 0.8;
+
+          // Faint Plasma Mass-Transfer Filament Stream between Binary Stars
+          pCtx.beginPath();
+          pCtx.moveTo(s1x, s1y);
+          pCtx.lineTo(s2x, s2y);
+          pCtx.strokeStyle = "rgba(254, 240, 138, 0.18)";
+          pCtx.lineWidth = 1.0;
+          pCtx.stroke();
+
+          // Barycenter Orbital Track
+          pCtx.beginPath();
+          pCtx.ellipse(bs.x, bs.y, bs.dist, bs.dist * 0.8, 0, 0, Math.PI * 2);
+          pCtx.strokeStyle = "rgba(255, 255, 255, 0.08)";
+          pCtx.lineWidth = 0.5;
+          pCtx.stroke();
+
+          // Primary Stellar Photosphere with Limb Darkening
+          pCtx.fillStyle = bs.c1;
+          pCtx.shadowColor = bs.c1;
+          pCtx.shadowBlur = 10;
+          pCtx.beginPath();
+          pCtx.arc(s1x, s1y, bs.r1, 0, Math.PI * 2);
+          pCtx.fill();
+
+          // Secondary Stellar Core
+          pCtx.fillStyle = bs.c2;
+          pCtx.shadowColor = bs.c2;
+          pCtx.shadowBlur = 8;
+          pCtx.beginPath();
+          pCtx.arc(s2x, s2y, bs.r2, 0, Math.PI * 2);
+          pCtx.fill();
+          pCtx.shadowBlur = 0;
+        }
+
+        // =========================================================================
+        // 2f. DEEP-SPACE RING NEBULAE & EXPANDING SUPERNOVA IONIZATION SHELLS
+        // =========================================================================
+        for (let neb of deepSpaceNebulaRings) {
+          neb.pulse += 0.015;
+          const r = neb.radius + Math.sin(neb.pulse) * 3.0;
+
+          // Volumetric Double Ring Ionization Gradient (Outer Shockwave + Inner Cavity)
+          const rGrad = pCtx.createRadialGradient(
+            neb.x,
+            neb.y,
+            r * 0.52,
+            neb.x,
+            neb.y,
+            r,
+          );
+          rGrad.addColorStop(0, neb.col + "0)");
+          rGrad.addColorStop(0.55, neb.col + "0.32)");
+          rGrad.addColorStop(0.85, neb.col + "0.14)");
+          rGrad.addColorStop(1, neb.col + "0)");
+
+          pCtx.fillStyle = rGrad;
+          pCtx.beginPath();
+          pCtx.arc(neb.x, neb.y, r, 0, Math.PI * 2);
+          pCtx.fill();
+
+          // Central White Dwarf Remnant with Rayleigh Diffraction
+          pCtx.fillStyle = "#ffffff";
+          pCtx.shadowColor = "#ffffff";
+          pCtx.shadowBlur = 5;
+          pCtx.beginPath();
+          pCtx.arc(neb.x, neb.y, 1.2, 0, Math.PI * 2);
+          pCtx.fill();
+          pCtx.shadowBlur = 0;
+        }
+
+        // =========================================================================
+        // 2g. CELESTIAL PULSARS & RELATIVISTIC SYNCHROTRON JETS
+        // =========================================================================
+        for (let ps of pulsarBeacons) {
+          ps.beamAngle += ps.spinSpeed;
+
+          pCtx.save();
+          pCtx.translate(ps.x, ps.y);
+          pCtx.rotate(ps.beamAngle);
+
+          // Sweeping Polar Radiation Beams (Relativistic Synchrotron Cone)
+          const beamGrad = pCtx.createLinearGradient(-34, 0, 34, 0);
+          beamGrad.addColorStop(0, ps.col + "0)");
+          beamGrad.addColorStop(0.5, ps.col + "0.45)");
+          beamGrad.addColorStop(1, ps.col + "0)");
+
+          pCtx.strokeStyle = beamGrad;
+          pCtx.lineWidth = 1.4;
+          pCtx.beginPath();
+          pCtx.moveTo(-34, 0);
+          pCtx.lineTo(34, 0);
+          pCtx.stroke();
+
+          // Toroidal Magnetic Plasma Ring
+          pCtx.strokeStyle = ps.col + "0.35)";
+          pCtx.lineWidth = 0.6;
+          pCtx.beginPath();
+          pCtx.ellipse(0, 0, ps.size * 2.4, ps.size * 0.9, 0, 0, Math.PI * 2);
+          pCtx.stroke();
+
+          // Highly Condensed Neutron Core
+          pCtx.fillStyle = "#ffffff";
+          pCtx.shadowColor = ps.col + "1)";
+          pCtx.shadowBlur = 10;
+          pCtx.beginPath();
+          pCtx.arc(0, 0, ps.size, 0, Math.PI * 2);
+          pCtx.fill();
+          pCtx.shadowBlur = 0;
+
+          pCtx.restore();
+        }
+
+        // =========================================================================
+        // 2h. GENERAL RELATIVISTIC BLACK HOLE (Gargantua Einstein Lens & Photon Sphere)
+        // =========================================================================
+        for (let bh of blackHoles) {
+          bh.angle += bh.spinSpeed;
+
+          pCtx.save();
+          pCtx.translate(bh.x, bh.y);
+          pCtx.rotate(bh.angle);
+
+          // Gravitationally Lensed Upper Light Arc (Light bending over Singularity)
+          const lensGrad = pCtx.createRadialGradient(
+            0,
+            0,
+            bh.radius * 0.45,
+            0,
+            0,
+            bh.radius * 1.4,
+          );
+          lensGrad.addColorStop(0, "rgba(254, 240, 138, 0.55)");
+          lensGrad.addColorStop(0.45, "rgba(56, 189, 248, 0.3)");
+          lensGrad.addColorStop(1, "rgba(56, 189, 248, 0)");
+
+          pCtx.fillStyle = lensGrad;
+          pCtx.beginPath();
+          pCtx.arc(0, 0, bh.radius * 1.15, Math.PI * 1.1, Math.PI * 1.9);
+          pCtx.fill();
+
+          // Lower Mirrored Gravitational Light Arc
+          pCtx.beginPath();
+          pCtx.arc(0, 0, bh.radius * 1.05, Math.PI * 0.1, Math.PI * 0.9);
+          pCtx.fill();
+
+          // Asymmetric Accretion Disk with Relativistic Doppler Beaming
+          const diskGrad = pCtx.createLinearGradient(
+            -bh.radius,
+            0,
+            bh.radius,
+            0,
+          );
+          diskGrad.addColorStop(0, "rgba(56, 189, 248, 0.75)"); // Approaching side (Bluer, Brighter)
+          diskGrad.addColorStop(0.35, "rgba(253, 224, 71, 0.65)");
+          diskGrad.addColorStop(0.7, "rgba(249, 115, 22, 0.4)"); // Receding side (Red-shifted)
+          diskGrad.addColorStop(1, "rgba(249, 115, 22, 0)");
+
+          pCtx.fillStyle = diskGrad;
+          pCtx.beginPath();
+          pCtx.ellipse(0, 0, bh.radius, bh.radius * 0.38, 0, 0, Math.PI * 2);
+          pCtx.fill();
+
+          // Luminous Razor-Sharp Photon Sphere Ring
+          pCtx.strokeStyle = "rgba(255, 255, 255, 0.95)";
+          pCtx.lineWidth = 0.9;
+          pCtx.beginPath();
+          pCtx.arc(0, 0, bh.radius * 0.44, 0, Math.PI * 2);
+          pCtx.stroke();
+
+          // Pitch-Black Event Horizon Void (Zero Light Escape)
+          pCtx.fillStyle = "#000000";
+          pCtx.beginPath();
+          pCtx.arc(0, 0, bh.radius * 0.4, 0, Math.PI * 2);
+          pCtx.fill();
+
+          pCtx.restore();
+        }
+
+        // =========================================================================
+        // 2i. GLOBULAR STAR CLUSTERS
+        // =========================================================================
+        for (let gc of globularClusters) {
+          for (let s of gc.stars) {
+            s.phase += s.phaseSpeed;
+            const tw = 0.5 + Math.sin(s.phase) * 0.45;
+            pCtx.fillStyle = `rgba(255, 255, 255, ${0.6 * tw})`;
+            pCtx.beginPath();
+            pCtx.arc(gc.x + s.x, gc.y + s.y, s.radius, 0, Math.PI * 2);
+            pCtx.fill();
+          }
+        }
+
+        // 3. DEEP FIELD TWINKLING MICRO STARS (Astrophysical Morgan-Keenan Spectral Classes)
+        for (let s of deepStars) {
+          s.phase += s.phaseSpeed * dt;
+          pCtx.globalAlpha = 0.35 + Math.sin(s.phase) * 0.28;
+          pCtx.fillStyle = s.spectralColor || "#ffffff";
+          pCtx.beginPath();
+          pCtx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+          pCtx.fill();
+        }
+        pCtx.globalAlpha = 1;
+
+        // 4. ROTATING SPIRAL GALAXY ARMS (240 Stars)
+        for (let s of galaxyStars) {
+          s.phase += s.phaseSpeed * dt;
+          const currentAngle = s.theta + galaxyAngle;
+          const starX =
+            cx +
+            Math.cos(currentAngle) * s.dist +
+            Math.cos(currentAngle + Math.PI / 2) * s.perpSpread;
+          const starY =
+            cy +
+            Math.sin(currentAngle) * s.dist +
+            Math.sin(currentAngle + Math.PI / 2) * s.perpSpread;
+
+          let starAlpha = (0.5 + Math.sin(s.phase) * 0.45) * 0.9;
+          if (s.isCore) starAlpha = Math.min(1, starAlpha * 1.3);
+
+          const col = s.isCore
+            ? "253, 224, 71"
+            : s.arm === 0
+              ? "244, 114, 182"
+              : "232, 121, 249";
+          pCtx.fillStyle = `rgba(${col}, ${starAlpha})`;
+          pCtx.beginPath();
+          pCtx.arc(starX, starY, s.radius, 0, Math.PI * 2);
+          pCtx.fill();
+        }
+
+        // 5. CONNECTED CONSTELLATION NETWORK
+        const cRgb = "244, 114, 182";
+
+        for (let s of constellationStars) {
+          s.x += s.vx * dt;
+          s.y += s.vy * dt;
+          s.phase += s.phaseSpeed * dt;
+
+          // Obstacle Rectangle Collision & Deflection
+          resolveObstacleBounce(s, s.radius + 1, obstacles);
+
+          if (s.x < 0) s.x = w;
+          if (s.x > w) s.x = 0;
+          if (s.y < 0) s.y = h;
+          if (s.y > h) s.y = 0;
+
+          const starAlpha = 0.28 + Math.sin(s.phase) * 0.2;
+          pCtx.fillStyle = `rgba(${cRgb}, ${starAlpha})`;
+          pCtx.beginPath();
+          pCtx.arc(s.x, s.y, s.radius * 1.1, 0, Math.PI * 2);
+          pCtx.fill();
+        }
+
+        const maxDist = 140;
+        const maxDistSq = maxDist * maxDist;
+        const edgeBuckets = [[], [], [], []];
+        for (let i = 0; i < constellationStars.length; i++) {
+          const s1 = constellationStars[i];
+          for (let j = i + 1; j < constellationStars.length; j++) {
+            const s2 = constellationStars[j];
+            const dx = s1.x - s2.x;
+            const dy = s1.y - s2.y;
+            const distSq = dx * dx + dy * dy;
+            if (distSq < maxDistSq) {
+              const ratio = 1 - Math.sqrt(distSq) / maxDist;
+              const bIdx = Math.min(3, Math.floor(ratio * 4));
+              edgeBuckets[bIdx].push(s1.x, s1.y, s2.x, s2.y);
+            }
+          }
+        }
+        const bucketAlphas = [0.04, 0.08, 0.12, 0.16];
+        pCtx.lineWidth = 0.85;
+        for (let b = 0; b < 4; b++) {
+          const pts = edgeBuckets[b];
+          if (pts.length === 0) continue;
+          pCtx.beginPath();
+          for (let k = 0; k < pts.length; k += 4) {
+            pCtx.moveTo(pts[k], pts[k + 1]);
+            pCtx.lineTo(pts[k + 2], pts[k + 3]);
+          }
+          pCtx.strokeStyle = `rgba(${cRgb}, ${bucketAlphas[b]})`;
+          pCtx.stroke();
+        }
+
+        // 6. MAJOR BEACON STARS WITH 4-POINT RADIANT CROSS DIFFRACTION SPIKES
+        pCtx.lineWidth = 1.4;
+        for (let star of majorStars) {
+          star.phase += star.phaseSpeed * dt;
+          const pulse = 0.55 + Math.sin(star.phase) * 0.42;
+          const size = star.spikeSize * pulse;
+
+          pCtx.strokeStyle = `rgba(244, 114, 182, ${pulse * 0.85})`;
+          pCtx.beginPath();
+          pCtx.moveTo(star.x - size, star.y);
+          pCtx.lineTo(star.x + size, star.y);
+          pCtx.moveTo(star.x, star.y - size);
+          pCtx.lineTo(star.x, star.y + size);
+          pCtx.stroke();
+
+          pCtx.fillStyle = "#ffffff";
+          pCtx.beginPath();
+          pCtx.arc(star.x, star.y, star.coreRadius * pulse, 0, Math.PI * 2);
+          pCtx.fill();
+        }
+
+        // 7. CONTINUOUS SHOOTING METEORS (~Every 3.5 seconds) - Rendered on Foreground Canvas
+        const starCtx = sCtx || pCtx;
+        if (now - lastMeteorCheck > 3500 && Math.random() < 0.7) {
+          lastMeteorCheck = now;
+          spawnShootingStar();
+        }
+
+        for (let i = shootingStars.length - 1; i >= 0; i--) {
+          const m = shootingStars[i];
+          m.life += dt;
+          m.x += m.vx * dt;
+          m.y += m.vy * dt;
+
+          // Obstacle Dynamic Bounce on Meteor Impact with Cards
+          if (
+            resolveObstacleBounce(m, 6, obstacles, {
+              spawnSpark: true,
+              sparkColor: `rgb(${m.color.r}, ${m.color.g}, ${m.color.b})`,
+            })
+          ) {
+            m.length = Math.max(35, m.length * 0.7);
+            m.life += 3;
+          }
+
+          const hypot = Math.hypot(m.vx, m.vy) || 1;
+          const tailX = m.x - (m.vx / hypot) * m.length;
+          const tailY = m.y - (m.vy / hypot) * m.length;
+
+          const grad = starCtx.createLinearGradient(tailX, tailY, m.x, m.y);
+          grad.addColorStop(
+            0,
+            `rgba(${m.color.r}, ${m.color.g}, ${m.color.b}, 0)`,
+          );
+          grad.addColorStop(
+            0.7,
+            `rgba(${m.color.r}, ${m.color.g}, ${m.color.b}, ${m.alpha * 0.8})`,
+          );
+          grad.addColorStop(1, "#ffffff");
+
+          starCtx.beginPath();
+          starCtx.moveTo(tailX, tailY);
+          starCtx.lineTo(m.x, m.y);
+          starCtx.strokeStyle = grad;
+          starCtx.lineWidth = 2.0;
+          starCtx.stroke();
+
+          // Glowing Meteor Head (soft bloom ring + bright core, no shadowBlur)
+          starCtx.beginPath();
+          starCtx.arc(m.x, m.y, 5.6, 0, Math.PI * 2);
+          starCtx.fillStyle = `rgba(${m.color.r}, ${m.color.g}, ${m.color.b}, 0.28)`;
+          starCtx.fill();
+
+          starCtx.beginPath();
+          starCtx.arc(m.x, m.y, 2.6, 0, Math.PI * 2);
+          starCtx.fillStyle = "#ffffff";
+          starCtx.fill();
+
+          if (m.life > m.maxLife || m.x > w + 120 || m.y > h + 120) {
+            shootingStars.splice(i, 1);
+          }
+        }
+
+        // 8. SUPERNOVA GRAVITATIONAL SHOCKWAVES
+        for (let i = shockwaves.length - 1; i >= 0; i--) {
+          const sw = shockwaves[i];
+          sw.radius += sw.speed * dt;
+          sw.alpha = Math.max(0, 0.9 * (1 - sw.radius / sw.maxRadius));
+
+          if (sw.alpha > 0.01) {
+            const ringW = Math.max(1.5, 5 * (1 - sw.radius / sw.maxRadius));
+            pCtx.beginPath();
+            pCtx.arc(sw.x, sw.y, sw.radius, 0, Math.PI * 2);
+            pCtx.strokeStyle = `rgba(${sw.color.r}, ${sw.color.g}, ${sw.color.b}, ${sw.alpha * 0.22})`;
+            pCtx.lineWidth = ringW * 2.5;
+            pCtx.stroke();
+
+            pCtx.strokeStyle = `rgba(${sw.color.r}, ${sw.color.g}, ${sw.color.b}, ${sw.alpha * 0.85})`;
+            pCtx.lineWidth = ringW;
+            pCtx.stroke();
+          }
+
+          if (sw.radius >= sw.maxRadius || sw.alpha <= 0.01) {
+            shockwaves.splice(i, 1);
+          }
+        }
+
+        // 8b. YAZH HARMONIC STRING RIPPLES (Vibrating standing waves behind card)
+        for (let i = yazhWaves.length - 1; i >= 0; i--) {
+          const yw = yazhWaves[i];
+          yw.life += dt;
+          if (yw.life < 0) continue;
+
+          const progress = yw.life / yw.maxLife;
+          if (progress >= 1) {
+            yazhWaves.splice(i, 1);
+            continue;
+          }
+
+          const fade =
+            progress < 0.14
+              ? progress / 0.14
+              : Math.pow(1 - (progress - 0.14) / 0.86, 1.4);
+          const curAmp =
+            yw.amp * Math.exp(-progress * 2.1) * Math.sin(yw.life * yw.freq);
+          const startX = yw.cx - yw.halfSpan;
+          const endX = yw.cx + yw.halfSpan;
+          const segments = 28;
+
+          pCtx.beginPath();
+          for (let s = 0; s <= segments; s++) {
+            const t = s / segments;
+            const x = startX + (endX - startX) * t;
+            const envelope = Math.sin(t * Math.PI);
+            const wave = Math.sin(t * Math.PI * yw.harmonic);
+            const y = yw.cy + envelope * wave * curAmp;
+            if (s === 0) pCtx.moveTo(x, y);
+            else pCtx.lineTo(x, y);
+          }
+
+          pCtx.strokeStyle = `rgba(${yw.rgb}, ${fade * 0.22})`;
+          pCtx.lineWidth = 5;
+          pCtx.stroke();
+
+          pCtx.strokeStyle = `rgba(${yw.rgb}, ${fade * 0.72})`;
+          pCtx.lineWidth = 1.4;
+          pCtx.stroke();
+        }
+
+        // 9. HYPERSPACE WARP STARS
+        pCtx.lineWidth = 1.8;
+        for (let i = warpStars.length - 1; i >= 0; i--) {
+          const ws = warpStars[i];
+          ws.life += dt;
+          ws.x += ws.vx * dt;
+          ws.y += ws.vy * dt;
+          ws.alpha = Math.max(0, 1 - ws.life / ws.maxLife);
+
+          const tailX = ws.x - ws.vx * 0.65;
+          const tailY = ws.y - ws.vy * 0.65;
+
+          pCtx.beginPath();
+          pCtx.moveTo(tailX, tailY);
+          pCtx.lineTo(ws.x, ws.y);
+          pCtx.strokeStyle = `rgba(${ws.color.r}, ${ws.color.g}, ${ws.color.b}, ${ws.alpha * 0.9})`;
+          pCtx.stroke();
+
+          if (ws.life >= ws.maxLife) {
+            warpStars.splice(i, 1);
+          }
+        }
+
+        // 10. COLLISION DEFLECTION SPARKS (When objects hit small or big rectangles)
+        const friction = Math.pow(0.92, dt);
+        for (let i = collisionSparks.length - 1; i >= 0; i--) {
+          const sp = collisionSparks[i];
+          sp.x += sp.vx * dt;
+          sp.y += sp.vy * dt;
+          sp.vx *= friction;
+          sp.vy *= friction;
+          sp.life += dt;
+          sp.alpha = Math.max(0, 1 - sp.life / sp.maxLife);
+          if (sp.alpha > 0.02) {
+            const r = sp.size * sp.alpha;
+            pCtx.fillStyle = sp.color;
+            pCtx.globalAlpha = 0.25;
+            pCtx.beginPath();
+            pCtx.arc(sp.x, sp.y, r * 2.1, 0, Math.PI * 2);
+            pCtx.fill();
+
+            pCtx.globalAlpha = 1;
+            pCtx.beginPath();
+            pCtx.arc(sp.x, sp.y, r, 0, Math.PI * 2);
+            pCtx.fill();
+          }
+          if (sp.life >= sp.maxLife) {
+            collisionSparks.splice(i, 1);
+          }
+        }
+
+        // 11. CELEBRATION REVEAL PARTICLES
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.life += dt;
+
+          if (p.life < 28) {
+            p.alpha = Math.min(p.targetAlpha, p.alpha + p.fadeSpeed * dt);
+          } else if (p.life > p.maxLife - 35) {
+            p.alpha = Math.max(0, p.alpha - p.fadeSpeed * 1.3 * dt);
+          }
+
+          p.wobble += p.wobbleSpeed * dt;
+          p.x += (p.vx + Math.sin(p.wobble) * 0.35) * dt;
+          p.y += p.vy * dt;
+          p.rotation += p.rotSpeed * dt;
+
+          // Obstacle bounce on celebration particles
+          resolveObstacleBounce(p, p.size * 0.5, obstacles);
+
+          if (p.alpha > 0.005) {
+            pCtx.save();
+            pCtx.translate(p.x, p.y);
+            pCtx.rotate(p.rotation);
+
+            // Soft bloom halo without per-particle shadowBlur
+            pCtx.fillStyle = `rgba(${p.color.r}, ${p.color.g}, ${p.color.b}, ${p.alpha * 0.22})`;
+            pCtx.beginPath();
+            pCtx.arc(0, 0, p.size * 1.45, 0, Math.PI * 2);
+            pCtx.fill();
+
+            pCtx.fillStyle = `rgba(${p.color.r}, ${p.color.g}, ${p.color.b}, ${p.alpha})`;
+            if (p.type === "star") {
+              drawStarShape(pCtx, 0, 0, 4, p.size, p.size * 0.32);
+            } else if (p.type === "sparkle") {
+              drawStarShape(pCtx, 0, 0, 4, p.size * 1.35, p.size * 0.2);
+            } else if (p.type === "diamond") {
+              drawStarShape(pCtx, 0, 0, 4, p.size * 0.9, p.size * 0.9);
+            } else {
+              pCtx.beginPath();
+              pCtx.arc(0, 0, p.size * 0.6, 0, Math.PI * 2);
+              pCtx.fill();
+            }
+            pCtx.restore();
+          }
+
+          if (
+            p.life >= p.maxLife ||
+            p.alpha <= 0 ||
+            p.y < -40 ||
+            p.x < -40 ||
+            p.x > w + 40
+          ) {
+            particles.splice(i, 1);
+          }
+        }
+
+        // Keep universe animating smoothly via tracked RAF handle
+        particleAnimationId = requestAnimationFrame(animateGrandUniverse);
+      }
+
+      // Start continuous cosmic simulation
+      resumeUniverseLoop();
+
+      // Tap on card triggers reveal / reset
+      function toggleReveal() {
+        clearAutoRevealTimer();
+        const willReveal = !revealState[activePerson];
+        if (!willReveal) {
+          hideKnowMoreButton();
+          clearParticles();
+        }
+        revealState[activePerson] = willReveal;
+        renderSplitFlap(activePerson, willReveal, true);
+        if (!willReveal) {
+          scheduleAutoReveal();
+        }
+      }
+
+      if (s1Card) {
+        s1Card.addEventListener("click", toggleReveal);
+      }
+
+      // Touch Interaction Handler (schedule auto-reveal on touch if not revealed)
+      const viewportArea = document.getElementById("viewportArea");
+
+      if (viewportArea) {
+        viewportArea.addEventListener(
+          "touchstart",
+          () => {
+            clearAutoRevealTimer();
+          },
+          { passive: true },
+        );
+
+        viewportArea.addEventListener(
+          "touchend",
+          () => {
+            if (!revealState[activePerson]) {
+              scheduleAutoReveal();
+            }
+          },
+          { passive: true },
+        );
+
+        viewportArea.addEventListener("click", (e) => {
+          if (
+            e.target.closest("#s1Card, #knowMoreBtn, .meaning-modal-backdrop")
+          )
+            return;
+          if (
+            meaningModalBackdrop &&
+            meaningModalBackdrop.classList.contains("open")
+          )
+            return;
+          spawnCollisionSparks(e.clientX, e.clientY, "#f472b6");
+          spawnCollisionSparks(e.clientX, e.clientY, "#fde047");
+          spawnShootingStar(e.clientX, e.clientY);
+        });
+      }
+
+      // Keyboard Shortcuts
+      window.addEventListener("keydown", (e) => {
+        if (e.key === " " || e.key === "Enter") {
+          if (
+            !meaningModalBackdrop ||
+            !meaningModalBackdrop.classList.contains("open")
+          ) {
+            e.preventDefault();
+            toggleReveal();
+          }
+        }
+      });
+
+      // PWA Manifest & Service Worker Registration (HTTP/HTTPS only to avoid file:// CORS errors)
+      if (window.location.protocol.startsWith("http")) {
+        const manifestLink = document.createElement("link");
+        manifestLink.rel = "manifest";
+        manifestLink.href = "/manifest.json";
+        document.head.appendChild(manifestLink);
+
+        if ("serviceWorker" in navigator) {
+          window.addEventListener("load", function () {
+            navigator.serviceWorker
+              .register("/sw.js")
+              .then(function (reg) {
+                reg.update();
+              })
+              .catch(function () {});
+          });
+
+          let refreshing = false;
+          navigator.serviceWorker.addEventListener(
+            "controllerchange",
+            function () {
+              if (!refreshing) {
+                refreshing = true;
+                window.location.reload();
+              }
+            },
+          );
+        }
+      }
+
+      // Boot on load (initGrandUniverse already ran via resizeParticleCanvas)
+      window.addEventListener("DOMContentLoaded", () => {
+        document.documentElement.setAttribute("data-person", activePerson);
+        renderSplitFlap(activePerson, false, false);
+        scheduleAutoReveal();
+      });
+    </script>
+  </body>
+</html>
