@@ -131,8 +131,8 @@
       }
 
       /* ==========================================================================
-       AMBIENT BACKDROP GLOW (Hydrogen-Alpha Carina Rose & Ionized Nebula Mist)
-       ========================================================================== */
+        AMBIENT BACKDROP GLOW (Hydrogen-Alpha Carina Rose & Ionized Nebula Mist)
+        ========================================================================== */
       .ambient-backdrop {
         position: fixed;
         top: 50%;
@@ -245,8 +245,8 @@
       }
 
       /* ==========================================================================
-       MECHANICAL SPLIT-FLAP BOARD (Unified Large Rectangle Morph)
-       ========================================================================== */
+        MECHANICAL SPLIT-FLAP BOARD (Unified Large Rectangle Morph)
+        ========================================================================== */
       .s1-card {
         position: relative;
         background: transparent;
@@ -342,8 +342,8 @@
       }
 
       /* ==========================================================================
-       CELESTIAL SUN / MOON GLOWING CORE & CORONA
-       ========================================================================== */
+        CELESTIAL SUN / MOON GLOWING CORE & CORONA
+        ========================================================================== */
       .celestial-orb-container {
         position: absolute;
         top: 44%;
@@ -410,8 +410,8 @@
       }
 
       /* ==========================================================================
-       STRATOSPHERIC ATMOSPHERE CLOUDS / COSMIC NEBULA WISPS
-       ========================================================================== */
+        STRATOSPHERIC ATMOSPHERE CLOUDS / COSMIC NEBULA WISPS
+        ========================================================================== */
       .sky-clouds-layer {
         position: fixed;
         inset: 0;
@@ -495,8 +495,8 @@
       }
 
       /* ==========================================================================
-       SPLIT-FLAP PERSON CONTAINER & CARDS (Strict z-index layering above canvas)
-       ========================================================================== */
+        SPLIT-FLAP PERSON CONTAINER & CARDS (Strict z-index layering above canvas)
+        ========================================================================== */
       .s1-person-block {
         display: flex;
         flex-direction: column;
@@ -795,8 +795,8 @@
       }
 
       /* ==========================================================================
-       NAME MEANING COSMIC VISIONOS MODAL / SHEET (Deep Space Frosted Glass)
-       ========================================================================== */
+        NAME MEANING COSMIC VISIONOS MODAL / SHEET (Deep Space Frosted Glass)
+        ========================================================================== */
       .meaning-modal-backdrop {
         position: fixed;
         inset: 0;
@@ -831,17 +831,16 @@
         max-height: 84vh;
         background: linear-gradient(
           180deg,
-          rgba(12, 16, 34, 0.96) 0%,
-          rgba(6, 9, 20, 0.98) 100%
+          rgba(18, 22, 34, 0.96) 0%,
+          rgba(10, 12, 22, 0.98) 100%
         );
         border: 1px solid rgba(255, 255, 255, 0.14);
         border-radius: 32px 32px 0 0;
         box-shadow:
-          0 -14px 48px rgba(0, 0, 0, 0.75),
-          0 0 42px rgba(244, 114, 182, 0.14),
+          0 -14px 48px rgba(0, 0, 0, 0.72),
           0 0 0 1px rgba(255, 255, 255, 0.08) inset;
-        backdrop-filter: blur(36px) saturate(1.8);
-        -webkit-backdrop-filter: blur(36px) saturate(1.8);
+        backdrop-filter: blur(36px) saturate(1.6);
+        -webkit-backdrop-filter: blur(36px) saturate(1.6);
         display: flex;
         flex-direction: column;
         transform: translateY(105%) scale(0.96);
@@ -859,7 +858,6 @@
           max-height: 80vh;
           box-shadow:
             0 30px 80px rgba(0, 0, 0, 0.8),
-            0 0 48px rgba(244, 114, 182, 0.16),
             0 0 0 1px rgba(255, 255, 255, 0.12) inset;
           transform: translateY(40px) scale(0.92);
         }
@@ -908,9 +906,9 @@
       }
 
       :root[data-person="ir"] .meaning-header-badge {
-        background: rgba(244, 114, 182, 0.16);
-        color: var(--rose-glow);
-        border: 1px solid rgba(244, 114, 182, 0.34);
+        background: rgba(255, 255, 255, 0.1);
+        color: #f8fafc;
+        border: 1px solid rgba(255, 255, 255, 0.2);
       }
 
       .meaning-close-btn {
@@ -948,14 +946,9 @@
         text-align: center;
         padding: 18px 16px;
         border-radius: 22px;
-        background: linear-gradient(
-          135deg,
-          rgba(244, 114, 182, 0.14) 0%,
-          rgba(56, 189, 248, 0.07) 52%,
-          rgba(168, 85, 247, 0.1) 100%
-        );
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
       }
 
       .mm-title-ta {
@@ -966,8 +959,8 @@
       }
 
       :root[data-person="ir"] .mm-title-ta {
-        color: var(--rose-glow);
-        text-shadow: 0 0 18px rgba(244, 114, 182, 0.35);
+        color: #ffffff;
+        text-shadow: 0 2px 14px rgba(255, 255, 255, 0.14);
       }
 
       .mm-title-en {
@@ -1012,18 +1005,16 @@
         border-radius: 10px;
         display: inline-grid;
         place-items: center;
-        background: rgba(244, 114, 182, 0.18);
-        color: var(--rose-glow);
-        border: 1px solid rgba(244, 114, 182, 0.32);
-        box-shadow: 0 0 12px rgba(244, 114, 182, 0.18);
+        background: rgba(255, 255, 255, 0.1);
+        color: #f8fafc;
+        border: 1px solid rgba(255, 255, 255, 0.18);
         flex-shrink: 0;
       }
 
       .mm-section-card:nth-of-type(3) .mm-sec-icon {
-        background: rgba(56, 189, 248, 0.16);
-        color: var(--cosmos-cyan);
-        border-color: rgba(56, 189, 248, 0.32);
-        box-shadow: 0 0 12px rgba(56, 189, 248, 0.18);
+        background: rgba(255, 255, 255, 0.1);
+        color: #e2e8f0;
+        border-color: rgba(255, 255, 255, 0.18);
       }
 
       @keyframes mmCardIn {
@@ -1051,7 +1042,7 @@
       }
 
       :root[data-person="ir"] .mm-sec-title {
-        color: var(--rose-glow);
+        color: #ffffff;
       }
 
       .mm-detail-row {
@@ -1069,13 +1060,9 @@
       .mm-quote-box {
         padding: 16px 18px;
         border-radius: 18px;
-        background: linear-gradient(
-          135deg,
-          rgba(244, 114, 182, 0.1) 0%,
-          rgba(99, 102, 241, 0.08) 100%
-        );
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        border-left: 4px solid var(--rose-nebula);
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-left: 3px solid rgba(255, 255, 255, 0.55);
         font-size: 0.94rem;
         line-height: 1.65;
         font-weight: 600;
@@ -1083,12 +1070,8 @@
       }
 
       :root[data-person="ir"] .mm-quote-box {
-        border-left-color: var(--rose-nebula);
-        background: linear-gradient(
-          135deg,
-          rgba(244, 114, 182, 0.1) 0%,
-          rgba(99, 102, 241, 0.08) 100%
-        );
+        border-left-color: rgba(255, 255, 255, 0.55);
+        background: rgba(255, 255, 255, 0.05);
       }
 
       .mm-en-meaning {
@@ -1103,7 +1086,7 @@
       .mm-table-wrap {
         border-radius: 14px;
         overflow: hidden;
-        border: 1px solid var(--line);
+        border: 1px solid rgba(255, 255, 255, 0.12);
         margin-top: 4px;
       }
 
@@ -1117,13 +1100,14 @@
       .mm-table th,
       .mm-table td {
         padding: 10px 14px;
-        border-bottom: 1px solid var(--line);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        color: var(--text-main);
       }
 
       .mm-table th {
-        background: var(--soft);
+        background: rgba(255, 255, 255, 0.07);
         font-weight: 700;
-        color: #5b5158;
+        color: #cbd5e1;
       }
 
       .mm-table tr:last-child td {
@@ -1132,13 +1116,15 @@
       }
 
       /* ==========================================================================
-       ARCADE LAUNCHER (ALL DEVICES) & MOBILE-ONLY LANDSCAPE LOCK
-       ========================================================================== */
+        ARCADE LAUNCHER (ALL DEVICES) & MOBILE-ONLY LANDSCAPE LOCK
+        ========================================================================== */
       .arcade-launch-wrap {
         margin-top: clamp(20px, 3.8vh, 32px);
         display: flex;
         justify-content: center;
         align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
         z-index: 15;
       }
 
@@ -1176,6 +1162,19 @@
 
       .arcade-launch-btn:active {
         transform: scale(0.95);
+      }
+
+      .know-meaning-btn {
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.22),
+          rgba(244, 114, 182, 0.22)
+        );
+        border: 1.5px solid rgba(255, 255, 255, 0.56);
+        box-shadow:
+          0 12px 32px rgba(0, 0, 0, 0.36),
+          0 0 18px rgba(244, 114, 182, 0.24),
+          inset 0 1px 0 rgba(255, 255, 255, 0.45);
       }
 
       .arcade-overlay {
@@ -1228,12 +1227,15 @@
           right: max(18px, env(safe-area-inset-right));
           bottom: max(12px, env(safe-area-inset-bottom));
           margin-top: 0;
+          gap: 8px;
+          flex-wrap: nowrap;
           z-index: 30;
         }
 
         .arcade-launch-btn {
-          padding: 10px 18px;
-          font-size: 0.78rem;
+          padding: 9px 15px;
+          font-size: 0.74rem;
+          gap: 7px;
         }
       }
 
@@ -1379,9 +1381,9 @@
       <div class="arcade-launch-wrap" id="arcadeLaunchWrap">
         <button
           type="button"
-          class="arcade-launch-btn"
-          id="arcadeLaunchBtn"
-          title="Play Chennai Street Arcade"
+          class="arcade-launch-btn know-meaning-btn"
+          id="knowMoreBtn"
+          title="View name meaning and details"
         >
           <svg
             width="16"
@@ -1391,13 +1393,10 @@
             aria-hidden="true"
           >
             <path
-              d="M11.5 6.027a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0m-1.5 1.5a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1m2.5-.5a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0m-1.5 1.5a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1m-6.5-3h1v1h1v1h-1v1h-1v-1h-1v-1h1z"
-            />
-            <path
-              d="M3.051 3.26a.5.5 0 0 1 .354-.613l1.932-.518a.5.5 0 0 1 .62.39c.655-.079 1.35-.117 2.043-.117.72 0 1.443.041 2.12.126a.5.5 0 0 1 .622-.399l1.932.518a.5.5 0 0 1 .306.729q.211.136.373.297c.408.408.78 1.05 1.095 1.772.32.733.599 1.591.805 2.466s.34 1.78.364 2.606c.024.816-.059 1.602-.328 2.21a1.42 1.42 0 0 1-1.445.83c-.636-.067-1.115-.394-1.513-.773-.245-.232-.496-.526-.739-.808-.126-.148-.25-.292-.368-.423-.728-.804-1.597-1.527-3.224-1.527s-2.496.723-3.224 1.527c-.119.131-.242.275-.368.423-.243.282-.494.575-.739.808-.398.38-.877.706-1.513.773a1.42 1.42 0 0 1-1.445-.83c-.27-.608-.352-1.395-.329-2.21.024-.826.16-1.73.365-2.606.206-.875.486-1.733.805-2.466.315-.722.687-1.364 1.094-1.772a2.3 2.3 0 0 1 .433-.335l-.028-.079z"
+              d="M7.657 6.247c.11-.33.576-.33.686 0l.645 1.937a2.89 2.89 0 0 0 1.829 1.828l1.936.645c.33.11.33.576 0 .686l-1.937.645a2.89 2.89 0 0 0-1.828 1.829l-.645 1.936a.361.361 0 0 1-.686 0l-.645-1.937a2.89 2.89 0 0 0-1.828-1.828l-1.937-.645a.361.361 0 0 1 0-.686l1.937-.645a2.89 2.89 0 0 0 1.828-1.828zM3.794 1.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387A1.73 1.73 0 0 0 4.593 5.69l-.387 1.162a.217.217 0 0 1-.412 0L3.407 5.69A1.73 1.73 0 0 0 2.31 4.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387A1.73 1.73 0 0 0 3.407 2.31z"
             />
           </svg>
-          <span>PLAY ARCADE</span>
+          <span>KNOW MEANING</span>
         </button>
       </div>
     </main>
@@ -1599,14 +1598,25 @@
           badge: "பெயர் அர்த்தம்",
           titleTa: "ஐரா உமையாழ்",
           titleEn: "Iraa Umaiyazh",
+          tagline: "தமிழ் அர்த்தம் மற்றும் விளக்கம்",
           sections: [
             {
               icon: "bi-stars",
               title: "ஐரா (Iraa)",
               details: [
                 {
-                  label: "",
-                  value: "பூமி • சரஸ்வதி தேவி • கண்ணியமானவள்",
+                  label: "மூலம்:",
+                  value:
+                    "நவீனப் பெயர் — சமஸ்கிருதம் மற்றும் இந்தியப் பெயர் மரபுகளுடன் தொடர்புடையதாகப் பயன்படுத்தப்படுகிறது.",
+                },
+                {
+                  label: "அர்த்தம்:",
+                  value:
+                    "ஐரா என்ற பெயர் பொதுவாக பூமி, சரஸ்வதி தேவி, கண்ணியமானவள் போன்ற பொருள்களுடன் தொடர்புபடுத்தப்படுகிறது. பெயரின் எழுத்து வடிவத்தைப் பொறுத்து பொருள் மாறுபடலாம்.",
+                },
+                {
+                  label: "பெயரின் உணர்வு:",
+                  value: "அழகு, அறிவு, மென்மை, இயற்கை மற்றும் தெய்வீகத் தன்மை.",
                 },
               ],
             },
@@ -1615,14 +1625,50 @@
               title: "உமையாழ் (Umaiyazh)",
               details: [
                 {
-                  label: "",
+                  label: "மூலம்:",
                   value:
-                    "<strong>உமை</strong> (பார்வதி அருள்) &bull; <strong>யாழ்</strong> (இசை இனிமை)",
+                    "தமிழ் — உமை + யாழ் என்ற பெயர்ச்சேர்க்கையாகப் பொருள் கொள்ளலாம்.",
+                },
+                {
+                  label: "சொற்பிரிப்பு:",
+                  value:
+                    "<strong>உமை (Uma):</strong> பார்வதி தேவி, சக்தி, அன்னை &bull; <strong>யாழ் (Yazh):</strong> தமிழரின் பழமையான இசைக்கருவி; இனிமை, இசை, மென்மை மற்றும் தமிழ்ப் பண்பாட்டின் அடையாளம்.",
+                },
+                {
+                  label: "அர்த்தம்:",
+                  value:
+                    "உமையைப் போன்ற தெய்வீக அருளும், யாழைப் போன்ற இனிமையும் கொண்டவள்.",
+                },
+                {
+                  label: "பெயரின் உணர்வு:",
+                  value:
+                    "தெய்வீகம், இனிமை, கலை, அன்பு, மென்மை மற்றும் தமிழ் மரபு.",
                 },
               ],
             },
           ],
-          englishMeaning: "Wisdom, divine elegance, and musical sweetness.",
+          quote:
+            "“அழகும் அறிவும் நிறைந்த, உமையின் அருளையும் யாழின் இனிமையையும் தன்னகத்தே கொண்ட பெண்.”",
+          englishMeaning:
+            "A graceful and intelligent girl blessed with divine elegance and the sweetness of music.",
+          summaryTable: [
+            {
+              name: "ஐரா (Iraa)",
+              meaning:
+                "பூமி / சரஸ்வதி தேவியுடன் தொடர்புடைய பெயர் / கண்ணியமானவள்",
+            },
+            {
+              name: "உமையாழ் (Umaiyazh)",
+              meaning:
+                "உமையின் தெய்வீகத் தன்மையும் யாழின் இனிமையும் கொண்டவள்",
+            },
+            {
+              name: "ஐரா உமையாழ்",
+              meaning: "தெய்வீக அருளும் இனிமையும் நிறைந்தவள்",
+            },
+          ],
+          specialty:
+            "ஐரா உமையாழ் என்ற பெயர் நவீன அழகையும், தமிழ் மரபின் இனிமையையும், பெண்ணின் மென்மை மற்றும் தெய்வீகத் தன்மையையும் ஒருங்கிணைக்கிறது. ❤️",
         },
       };
 
@@ -1631,6 +1677,8 @@
           '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M7.657 6.247c.11-.33.576-.33.686 0l.645 1.937a2.89 2.89 0 0 0 1.829 1.828l1.936.645c.33.11.33.576 0 .686l-1.937.645a2.89 2.89 0 0 0-1.828 1.829l-.645 1.936a.361.361 0 0 1-.686 0l-.645-1.937a2.89 2.89 0 0 0-1.828-1.828l-1.937-.645a.361.361 0 0 1 0-.686l1.937-.645a2.89 2.89 0 0 0 1.828-1.828zM3.794 1.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387A1.73 1.73 0 0 0 4.593 5.69l-.387 1.162a.217.217 0 0 1-.412 0L3.407 5.69A1.73 1.73 0 0 0 2.31 4.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387A1.73 1.73 0 0 0 3.407 2.31zM10.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.16 1.16 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.16 1.16 0 0 0-.732-.732L9.1 2.137a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732z"/></svg>',
         "bi-music-note-beamed":
           '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M6 13c0 1.105-1.12 2-2.5 2S1 14.105 1 13s1.12-2 2.5-2 2.5.896 2.5 2m9-2c0 1.105-1.12 2-2.5 2s-2.5-.895-2.5-2 1.12-2 2.5-2 2.5.895 2.5 2"/><path fill-rule="evenodd" d="M14 11V2h1v9zM6 3v10H5V3z"/><path d="M5 2.905a1 1 0 0 1 .9-.995l8-.8a1 1 0 0 1 1.1.995V3L5 4z"/></svg>',
+        "bi-card-checklist":
+          '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M14.5 3a.5.5 0 0 1 .5.5v9a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5zm-13-1A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h13a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 14.5 2z"/><path d="M7 5.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m-1.496-.854a.5.5 0 0 1 0 .708l-1.5 1.5a.5.5 0 0 1-.708 0l-.5-.5a.5.5 0 1 1 .708-.708l.146.147 1.146-1.147a.5.5 0 0 1 .708 0M7 9.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m-1.496-.854a.5.5 0 0 1 0 .708l-1.5 1.5a.5.5 0 0 1-.708 0l-.5-.5a.5.5 0 0 1 .708-.708l.146.147 1.146-1.147a.5.5 0 0 1 .708 0"/></svg>',
       };
 
       function openMeaningModal() {
@@ -1648,28 +1696,58 @@
             detailsHtml += `<div class="mm-detail-row">${labelHtml}${d.value}</div>`;
           });
           sectionsHtml += `
-          <div class="mm-section-card">
-            <div class="mm-sec-title">
-              <span class="mm-sec-icon">${ICON_SVGS[sec.icon] || ""}</span>
-              <span>${sec.title}</span>
+            <div class="mm-section-card">
+              <div class="mm-sec-title">
+                <span class="mm-sec-icon">${ICON_SVGS[sec.icon] || ""}</span>
+                <span>${sec.title}</span>
+              </div>
+              ${detailsHtml}
             </div>
-            ${detailsHtml}
-          </div>
-        `;
+          `;
+        });
+
+        let tableRowsHtml = "";
+        data.summaryTable.forEach((row) => {
+          tableRowsHtml += `<tr><td>${row.name}</td><td>${row.meaning}</td></tr>`;
         });
 
         meaningModalBody.innerHTML = `
-        <div class="mm-hero-card">
-          <h2 class="mm-title-ta" id="meaningTitleTa">${data.titleTa}</h2>
-          <div class="mm-title-en">${data.titleEn}</div>
-        </div>
+          <div class="mm-hero-card">
+            <h2 class="mm-title-ta" id="meaningTitleTa">${data.titleTa}</h2>
+            <div class="mm-title-en">${data.titleEn}</div>
+            <div class="mm-tagline">${data.tagline}</div>
+          </div>
 
-        ${sectionsHtml}
+          ${sectionsHtml}
 
-        <div class="mm-quote-box">
-          <div class="mm-en-meaning" style="margin-top:0;color:var(--starlight);">${data.englishMeaning}</div>
-        </div>
-      `;
+          <div class="mm-quote-box">
+            <div>${data.quote}</div>
+            <div class="mm-en-meaning"><strong>English meaning:</strong> ${data.englishMeaning}</div>
+          </div>
+
+          <div class="mm-section-card">
+            <div class="mm-sec-title">
+              <span class="mm-sec-icon">${ICON_SVGS["bi-card-checklist"] || ""}</span>
+              <span>பெயர் சுருக்கம்</span>
+            </div>
+            <div class="mm-table-wrap">
+              <table class="mm-table">
+                <thead>
+                  <tr>
+                    <th>பெயர்</th>
+                    <th>அர்த்தம்</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${tableRowsHtml}
+                </tbody>
+              </table>
+            </div>
+            <div class="mm-detail-row" style="margin-top: 8px;">
+              <span class="mm-detail-label">பெயரின் சிறப்பு:</span> ${data.specialty}
+            </div>
+          </div>
+        `;
 
         document.body.classList.add("modal-sheet-open");
         meaningModalBackdrop.classList.add("open");
@@ -1708,6 +1786,13 @@
         if (typeof resumeUniverseLoop === "function") resumeUniverseLoop();
       }
 
+      const knowMoreBtn = document.getElementById("knowMoreBtn");
+      if (knowMoreBtn) {
+        knowMoreBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openMeaningModal();
+        });
+      }
       if (meaningCloseBtn) {
         meaningCloseBtn.addEventListener("click", closeMeaningModal);
       }
@@ -5289,9 +5374,7 @@
         }
 
         function getActiveTrail() {
-          return (
-            TRAILS.find((t) => t.id === cache.selectedTrail) || TRAILS[0]
-          );
+          return TRAILS.find((t) => t.id === cache.selectedTrail) || TRAILS[0];
         }
 
         function triggerHaptic(ms) {
@@ -5482,7 +5565,12 @@
           player.runFrame = 0;
           addPopup(400, 145, "LET'S RUN!", "#38f9ff");
           if (shieldActive) {
-            addPopup(player.x + 12, player.y - 95, "🫧 BUBBLE GUARD!", "#67e8f9");
+            addPopup(
+              player.x + 12,
+              player.y - 95,
+              "🫧 BUBBLE GUARD!",
+              "#67e8f9",
+            );
           }
         }
 
@@ -5716,7 +5804,10 @@
             if (Math.random() < 0.55 && player.y >= GROUND_Y - 2) {
               emitTrailParticles(1, 12, GROUND_Y - 3, 1.1);
             }
-          } else if (Math.random() < 0.16 && getActiveTrail().id !== "classic") {
+          } else if (
+            Math.random() < 0.16 &&
+            getActiveTrail().id !== "classic"
+          ) {
             emitTrailParticles(1, 10, player.y - 8, 0.2);
           }
 
@@ -5922,7 +6013,9 @@
                       isNewHigh = true;
                     }
                     if (!cache.heroBestScores) cache.heroBestScores = {};
-                    if (finalScore > (Number(cache.heroBestScores[ch.id]) || 0)) {
+                    if (
+                      finalScore > (Number(cache.heroBestScores[ch.id]) || 0)
+                    ) {
                       cache.heroBestScores[ch.id] = finalScore;
                     }
                     if (level > cache.bestLevel) cache.bestLevel = level;
@@ -5941,13 +6034,11 @@
                   (ch.perk === "pro_stride" ? 22 : 15) * mult,
                 );
                 score += pts;
-                addPopup(
-                  player.x,
-                  player.y - 52,
-                  `SKID +${pts}!`,
-                  "#38f9ff",
-                );
-              } else if (ch.perk === "karate_vault" || ch.perk === "grace_dash") {
+                addPopup(player.x, player.y - 52, `SKID +${pts}!`, "#38f9ff");
+              } else if (
+                ch.perk === "karate_vault" ||
+                ch.perk === "grace_dash"
+              ) {
                 const dodgePts =
                   ch.perk === "karate_vault" ? 15 * mult : 10 * mult;
                 score += dodgePts;
@@ -7354,14 +7445,9 @@
           ctx.stroke();
           drawText(`${ch.name} BEST`, 711, 114, 9, "#94a3b8", { weight: 700 });
           drawText(String(heroBest), 711, 131, 16, "#f8fafc", { weight: 900 });
-          drawText(
-            `COINS: ${cache.totalCoins}`,
-            711,
-            154,
-            10,
-            "#fde047",
-            { weight: 800 },
-          );
+          drawText(`COINS: ${cache.totalCoins}`, 711, 154, 10, "#fde047", {
+            weight: 800,
+          });
           drawText(
             nextLockedTrail
               ? `NEXT TRAIL: ${nextLockedTrail.cost}🪙`
@@ -7957,18 +8043,11 @@
               ctx.setLineDash([]);
 
               // Bright pulsing cyan runway prompt underneath
-              drawText(
-                "» SKID UNDER »",
-                ob.x,
-                GROUND_Y - 12,
-                9.5,
-                "#67e8f9",
-                {
-                  weight: 900,
-                  stroke: "#083344",
-                  strokeW: 2.5,
-                },
-              );
+              drawText("» SKID UNDER »", ob.x, GROUND_Y - 12, 9.5, "#67e8f9", {
+                weight: 900,
+                stroke: "#083344",
+                strokeW: 2.5,
+              });
 
               ctx.shadowColor = "#fbbf24";
               ctx.shadowBlur = 18;
@@ -8576,7 +8655,11 @@
               const t = e.changedTouches[i];
               const pt = screenToLogical(t.clientX, t.clientY);
               activeTouches.set(t.identifier, pt);
-              touchOrigins.set(t.identifier, { x: pt.x, y: pt.y, swiped: false });
+              touchOrigins.set(t.identifier, {
+                x: pt.x,
+                y: pt.y,
+                swiped: false,
+              });
               handleArcadeTap(pt.x, pt.y);
 
               if (stage === "playing") {
